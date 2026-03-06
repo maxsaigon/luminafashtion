@@ -3,9 +3,10 @@ import { EcommerceProvider } from '@payloadcms/plugin-ecommerce/client/react'
 import { stripeAdapterClient } from '@payloadcms/plugin-ecommerce/payments/stripe'
 import React from 'react'
 
+import { ColorThemeProvider } from '@/providers/ColorThemeProvider'
+import { SonnerProvider } from '@/providers/Sonner'
 import { HeaderThemeProvider } from './HeaderTheme'
 import { ThemeProvider } from './Theme'
-import { SonnerProvider } from '@/providers/Sonner'
 
 export const Providers: React.FC<{
   children: React.ReactNode
@@ -40,7 +41,9 @@ export const Providers: React.FC<{
               }),
             ]}
           >
-            {children}
+            <ColorThemeProvider>
+              {children}
+            </ColorThemeProvider>
           </EcommerceProvider>
         </HeaderThemeProvider>
       </AuthProvider>

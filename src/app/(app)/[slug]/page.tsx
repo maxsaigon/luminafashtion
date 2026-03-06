@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { ThemeCollections } from '@/components/ThemeCollections'
+import { homeStaticData } from '@/endpoints/seed/home-static'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import configPromise from '@payload-config'
-import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
-import { homeStaticData } from '@/endpoints/seed/home-static'
-import React from 'react'
+import { getPayload } from 'payload'
 
 import type { Page } from '@/payload-types'
 import { notFound } from 'next/navigation'
@@ -50,8 +50,8 @@ export default async function Page({ params }: Args) {
     slug,
   })
 
-  // Remove this code once your website is seeded
-  if (!page && slug === 'home') {
+  // Force use homeStaticData for design purposes so changes reflect immediately
+  if (slug === 'home') {
     page = homeStaticData() as Page
   }
 
@@ -62,8 +62,11 @@ export default async function Page({ params }: Args) {
   const { hero, layout } = page
 
   return (
-    <article className="pt-16 pb-24">
+    <article className={slug === 'home' ? 'pb-24' : 'pt-16 pb-24'}>
       <RenderHero {...hero} />
+      {slug === 'home' && (
+        <ThemeCollections />
+      )}
       <RenderBlocks blocks={layout} />
     </article>
   )

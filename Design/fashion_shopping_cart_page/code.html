@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fashion Shopping Cart Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Work Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-300">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 bg-white dark:bg-background-dark px-6 md:px-20 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-12">
+<div class="flex items-center gap-3 text-slate-900 dark:text-slate-100">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-4xl">local_mall</span>
+</div>
+<h2 class="text-xl font-black leading-tight tracking-tight uppercase">WoodFashion</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors uppercase tracking-wider" href="#">Shop</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors uppercase tracking-wider" href="#">Categories</a>
+<a class="text-sm font-semibold text-red-500 uppercase tracking-wider" href="#">Sale</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors uppercase tracking-wider" href="#">Blog</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:block">
+<label class="relative flex items-center">
+<span class="absolute left-3 text-slate-400 material-symbols-outlined">search</span>
+<input class="w-64 rounded-full border-none bg-slate-100 dark:bg-slate-800 py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search products..." type="text"/>
+</label>
+</div>
+<div class="flex gap-4">
+<button class="relative hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">2</span>
+</button>
+<button class="relative hover:text-primary transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">3</span>
+</button>
+<div class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20">
+<img alt="Profile image" data-alt="Modern professional headshot of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALLAv7O19hjifCOlZtG7ocykdlA57874H47zNBof8KfMbCoEg2TyCHp_iJGqKm6qehSoyK3Qfu_IHCUvLv2cLguQ173p-07wam07zh5ZA-bcErChnIZ8GXtM8c3VcdGCx63KtADVZ6h-56kTH2F4coHZ1TXjj2jdemzAYI3a3Pop4DVMdLHsxWbcFsjwA8h2jKSR0Firu32kV71u5NfY0lnxbfUbqTWc5NhNRkeLlNSVhl4ahGuxu6r4tRK4tFtA6YXsgTd3gmZkH2"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="mx-auto w-full max-w-[1400px] px-6 py-12 md:px-20">
+<!-- Breadcrumbs -->
+<nav class="mb-8 flex items-center gap-2 text-sm text-slate-500">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="font-medium text-slate-900 dark:text-slate-100">Shopping Cart</span>
+</nav>
+<h1 class="mb-10 text-4xl font-black text-slate-900 dark:text-slate-100">Shopping Cart</h1>
+<div class="flex flex-col gap-12 lg:flex-row">
+<!-- Cart Items Table -->
+<div class="flex-1">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-widest text-slate-500">
+<th class="pb-4 pr-4">Product</th>
+<th class="pb-4 px-4 text-center">Price</th>
+<th class="pb-4 px-4 text-center">Quantity</th>
+<th class="pb-4 pl-4 text-right">Subtotal</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Item 1 -->
+<tr>
+<td class="py-8 pr-4">
+<div class="flex items-center gap-6">
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="h-24 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100">
+<img class="h-full w-full object-cover" data-alt="Yellow fashion dress on model" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ehQ39c6VaHUhF9tMy_7xPRpynBHrrrz27Bb5I7eup8ONzywt2F_FeZmX8D_h8Vo2GrNyAc1TGri0qrXWIUZcZ_dZZL4cc1_6GRaPO6DJAdNdCp7X32r-7CAM4txQseZ3cBVLCzYWWQFrM3gQRMcCHZGhUl5-yPzfXXJTOCsd7ptQAKvxGRUAeuOXna9lc6ZsyoPZLERf7ufge_-6cCCk6E5TYxp6HSCQ6zto3qsS4t8q1Quqz5i9aAnSna-FM08fKEtUWzdqy-Ms"/>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Summer Linen Dress</h3>
+<p class="text-sm text-slate-500">Color: Mustard • Size: Medium</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-8 text-center font-medium">$89.00</td>
+<td class="px-4 py-8">
+<div class="mx-auto flex w-32 items-center justify-between rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1">
+<button class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">-</button>
+<span class="font-semibold">1</span>
+<button class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">+</button>
+</div>
+</td>
+<td class="py-8 pl-4 text-right font-bold text-primary">$89.00</td>
+</tr>
+<!-- Item 2 -->
+<tr>
+<td class="py-8 pr-4">
+<div class="flex items-center gap-6">
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="h-24 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100">
+<img class="h-full w-full object-cover" data-alt="Classic denim jacket flat lay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCYxreRJ23P-CN0EfQ7j9aRSvgOgTiJLUmbd0MPpTTuj180pAfFgLZhk9flNQIp3M7-DzrMRhbaR-4I9FYfw60ZK9Vw6yURzI6sWnt2yreHLh0Mhk9hvmyEOJD0dfk9tPkK9n_eQWnOgwMP4CMKcSgVnh2SiGGsCl18ZuitNnxCiocUPg51O0Gm6_fYYwcg_m5UhQEkKVBvj2c0wYA3l9gEpDYUhqFyQNrqiM5C4gHkdUAR2WGmSb2OEHr7zANzLXmIoTMDjcfsDS6"/>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Vintage Denim Jacket</h3>
+<p class="text-sm text-slate-500">Color: Light Blue • Size: Large</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-8 text-center font-medium">$120.00</td>
+<td class="px-4 py-8">
+<div class="mx-auto flex w-32 items-center justify-between rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1">
+<button class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">-</button>
+<span class="font-semibold">1</span>
+<button class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">+</button>
+</div>
+</td>
+<td class="py-8 pl-4 text-right font-bold text-primary">$120.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Coupon Area -->
+<div class="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-6">
+<div class="flex flex-1 min-w-[300px] items-center gap-4">
+<input class="flex-1 rounded-lg border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 px-6 py-3 text-sm focus:ring-primary" placeholder="Coupon code" type="text"/>
+<button class="rounded-lg bg-slate-900 dark:bg-slate-700 px-8 py-3 text-sm font-bold text-white uppercase tracking-wider hover:bg-primary transition-colors">Apply Coupon</button>
+</div>
+<button class="text-sm font-bold uppercase tracking-wider text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Update Cart</button>
+</div>
+</div>
+<!-- Cart Totals Sidebar -->
+<aside class="w-full lg:w-[400px]">
+<div class="rounded-2xl border-2 border-primary/10 bg-white dark:bg-slate-900 p-8 shadow-sm">
+<h2 class="mb-6 text-xl font-bold uppercase tracking-tight">Cart Totals</h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-sm font-medium text-slate-500 uppercase tracking-wider">Subtotal</span>
+<span class="text-lg font-bold">$209.00</span>
+</div>
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="mb-4 block text-sm font-medium text-slate-500 uppercase tracking-wider">Shipping</span>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary h-4 w-4" name="shipping" type="radio"/>
+<span class="text-sm">Flat rate: <span class="font-bold text-primary">$15.00</span></span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="text-primary focus:ring-primary h-4 w-4" name="shipping" type="radio"/>
+<span class="text-sm">Free shipping</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="text-primary focus:ring-primary h-4 w-4" name="shipping" type="radio"/>
+<span class="text-sm">Local pickup</span>
+</label>
+</div>
+<button class="mt-4 text-xs font-bold text-primary hover:underline underline-offset-4">Calculate shipping</button>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="text-lg font-bold uppercase tracking-tight">Total</span>
+<span class="text-3xl font-black text-primary">$224.00</span>
+</div>
+<button class="w-full rounded-xl bg-primary py-5 text-center text-sm font-black uppercase tracking-widest text-slate-900 shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform">
+                                Proceed to Checkout
+                            </button>
+<div class="mt-4 flex items-center justify-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">lock</span>
+                                Secure checkout with SSL encryption
+                            </div>
+</div>
+</div>
+<!-- Extra Info -->
+<div class="mt-6 space-y-4 px-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<div>
+<h4 class="text-sm font-bold">Fast Delivery</h4>
+<p class="text-xs text-slate-500">Free delivery for all orders over $300. Delivery in 2-4 days.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">assignment_return</span>
+<div>
+<h4 class="text-sm font-bold">90 Days Return</h4>
+<p class="text-xs text-slate-500">Return your items for free within 90 days. No questions asked.</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer Footer -->
+<footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark py-12">
+<div class="mx-auto max-w-[1400px] px-6 md:px-20 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div>
+<h2 class="mb-6 text-xl font-black uppercase">WoodFashion</h2>
+<p class="text-sm text-slate-500 leading-relaxed">The best in modern fashion, delivered straight to your door. Quality craftsmanship meets contemporary style.</p>
+</div>
+<div>
+<h3 class="mb-6 text-sm font-bold uppercase tracking-widest">Categories</h3>
+<ul class="space-y-3 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Men's Wear</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Women's Wear</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Accessories</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Shoes Collection</a></li>
+</ul>
+</div>
+<div>
+<h3 class="mb-6 text-sm font-bold uppercase tracking-widest">Help</h3>
+<ul class="space-y-3 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Track Order</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQs</a></li>
+</ul>
+</div>
+<div>
+<h3 class="mb-6 text-sm font-bold uppercase tracking-widest">Newsletter</h3>
+<div class="flex items-center">
+<input class="w-full rounded-l-lg border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-3 text-sm" placeholder="Your email" type="email"/>
+<button class="rounded-r-lg bg-primary p-3 text-slate-900">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-12 text-center text-xs text-slate-400">
+                © 2024 WoodFashion E-commerce. All rights reserved.
+            </div>
+</footer>
+</div>
+</body></html>

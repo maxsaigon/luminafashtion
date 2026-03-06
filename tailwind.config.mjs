@@ -84,6 +84,22 @@ export default {
         success: 'hsl(var(--success))',
         error: 'hsl(var(--error))',
         warning: 'hsl(var(--warning))',
+        'theme-hero': {
+          DEFAULT: 'hsl(var(--theme-hero-bg))',
+          foreground: 'hsl(var(--theme-hero-fg))',
+        },
+        'theme-col-1': {
+          DEFAULT: 'hsl(var(--theme-col-1-bg))',
+          foreground: 'hsl(var(--theme-col-1-fg))',
+        },
+        'theme-col-2': {
+          DEFAULT: 'hsl(var(--theme-col-2-bg))',
+          foreground: 'hsl(var(--theme-col-2-fg))',
+        },
+        'theme-col-3': {
+          DEFAULT: 'hsl(var(--theme-col-3-bg))',
+          foreground: 'hsl(var(--theme-col-3-fg))',
+        },
       },
       typography: ({ theme }) => ({
         DEFAULT: {
@@ -103,7 +119,8 @@ export default {
       }),
       fontFamily: {
         mono: ['var(--font-geist-mono)'],
-        sans: ['var(--font-geist-sans)'],
+        sans: ['var(--font-inter)', 'var(--font-geist-sans)'],
+        heading: ['var(--font-outfit)', 'Outfit', 'sans-serif'],
       },
       keyframes: {
         fadeIn: {

@@ -1,7 +1,6 @@
 import type { Footer } from '@/payload-types'
 
 import { CMSLink } from '@/components/Link'
-import React from 'react'
 
 interface Props {
   menu: Footer['navItems']
@@ -12,11 +11,15 @@ export function FooterMenu({ menu }: Props) {
 
   return (
     <nav>
-      <ul>
+      <ul className="flex flex-col gap-2.5">
         {menu.map((item) => {
           return (
             <li key={item.id}>
-              <CMSLink appearance="link" {...item.link} />
+              <CMSLink
+                appearance="link"
+                {...item.link}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 no-underline"
+              />
             </li>
           )
         })}

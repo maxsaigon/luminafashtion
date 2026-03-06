@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import type { Product, Variant } from '@/payload-types'
 
 import { useCart } from '@payloadcms/plugin-ecommerce/client/react'
-import clsx from 'clsx'
 import { useSearchParams } from 'next/navigation'
 import React, { useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
@@ -97,10 +96,7 @@ export function AddToCart({ product }: Props) {
   return (
     <Button
       aria-label="Add to cart"
-      variant={'outline'}
-      className={clsx({
-        'hover:opacity-90': true,
-      })}
+      className="w-full bg-primary hover:bg-black text-white font-bold uppercase tracking-widest text-xs h-14 transition-colors rounded-none"
       disabled={disabled || isLoading}
       onClick={addToCart}
       type="submit"

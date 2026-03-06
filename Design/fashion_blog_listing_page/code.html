@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .material-symbols-outlined { font-size: 24px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 lg:px-10 h-20 flex items-center justify-between gap-8">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">layers</span>
+<h2 class="text-xl font-black uppercase tracking-tighter">FashionHub</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-semibold hover:text-primary transition-colors uppercase tracking-wider" href="#">Home</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors uppercase tracking-wider" href="#">Shop</a>
+<a class="text-sm font-semibold text-primary uppercase tracking-wider" href="#">Blog</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors uppercase tracking-wider" href="#">Pages</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors uppercase tracking-wider" href="#">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800 rounded-full px-4 py-2 border border-transparent focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-40 placeholder:text-slate-400" placeholder="Search articles..." type="text"/>
+</div>
+<button class="relative p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute top-1 right-1 bg-primary text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center text-black">3</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 lg:px-10 py-12">
+<div class="mb-12 flex flex-col items-center text-center">
+<nav class="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span>/</span>
+<span class="text-slate-900 dark:text-slate-100">Journal</span>
+</nav>
+<h1 class="text-5xl md:text-6xl font-black text-slate-900 dark:text-slate-100 leading-tight">THE BLOG</h1>
+<div class="w-16 h-1 bg-primary mt-6"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<div class="lg:col-span-8 space-y-16">
+<article class="group">
+<div class="relative overflow-hidden rounded-xl mb-6">
+<img class="w-full aspect-[16/9] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Fashion model wearing minimalist white dress" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASkAy_vEuFbZwsAxUjUYnvVbDZNVft9L9U1Y1Bw3rGCXHUs8MCpfxdbiG4KYgDpvFZavCAe1Ck6WH_m7aWQWRZwqEHILRIJ7v2BB1b5z2c8qJh6iJqFs_n8Bg1IvMvP7wV0TTyo24tf5M1EZfThQBHpKtpq8aZpEP8XLSXsMMtQ7v3wfhxBCWlvoHNCf3DHIVusq3Bkw1j7EH8z2wXpErI_N5I_ObohC6rLd9k4bneIG6sINIHv_Pp95JZNmohd2snLORkLUvHS9nu"/>
+<div class="absolute top-6 left-6 bg-primary text-black px-4 py-2 rounded-lg text-center shadow-lg">
+<span class="block text-lg font-black leading-none">12</span>
+<span class="block text-[10px] font-bold uppercase tracking-widest">Oct</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-primary">
+<span>Style Guide</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-slate-400">By admin</span>
+</div>
+<h2 class="text-3xl font-black group-hover:text-primary transition-colors leading-tight">
+<a href="#">The Minimalist Wardrobe: How to Build Your Capsule Collection</a>
+</h2>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
+                                Discover the art of dressing with less. We explore the essential pieces every fashion-forward individual needs to create a versatile and sustainable wardrobe that stands the test of time...
+                            </p>
+<a class="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all" href="#">
+                                Read More
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<article class="group">
+<div class="relative overflow-hidden rounded-xl mb-6">
+<img class="w-full aspect-[16/9] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Collection of autumn fashion accessories" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL5GNrAHpztuXKYKy0hnqNQ3hCsBUwVDMtHx3GHDWx9ZBzbHOZHk-wccyOUIDaDG47FTMrsJueOUETcRzuOh0tztdTCdT5F0GXe2A9sRwZeCx33aGaaJ1JYD2lfiWb7u3J1gqtjVj01TPKEwP_fxTVWovRQUKIeJMkYFNbsV9aUWuwg_ygVMmgGbmK_2-pelrke3B_SnpVuv9Er4RylgsdTXuc1HQo9owZZvGGcV_woDOh49yYPQexFLDShWcumQtiqUiR_sVpfSy2"/>
+<div class="absolute top-6 left-6 bg-primary text-black px-4 py-2 rounded-lg text-center shadow-lg">
+<span class="block text-lg font-black leading-none">08</span>
+<span class="block text-[10px] font-bold uppercase tracking-widest">Oct</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-primary">
+<span>Trends</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-slate-400">By admin</span>
+</div>
+<h2 class="text-3xl font-black group-hover:text-primary transition-colors leading-tight">
+<a href="#">Autumn/Winter 2024: The Colors You'll Be Seeing Everywhere</a>
+</h2>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
+                                From deep burgundy to earthy olive, this season's palette is all about warmth and sophistication. Learn how to incorporate these trending hues into your daily outfits effortlessly...
+                            </p>
+<a class="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all" href="#">
+                                Read More
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<div class="flex items-center justify-center gap-2 pt-10">
+<a class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-black font-bold" href="#">1</a>
+<a class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-colors" href="#">2</a>
+<a class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-colors" href="#">3</a>
+<span class="px-2">...</span>
+<a class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-colors" href="#">
+<span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+</div>
+<aside class="lg:col-span-4 space-y-12">
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl border border-slate-200 dark:border-slate-800">
+<h3 class="text-sm font-black uppercase tracking-[0.2em] mb-6 border-l-4 border-primary pl-4">About Me</h3>
+<div class="space-y-4">
+<img class="w-full aspect-square object-cover rounded-lg grayscale hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a female fashion editor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmk8xP23ovtu6kOm6_JZqUP2CkGS39h876p0i04hEuTrOU1K0VVFjI___IknQjrKJM_JY0Qqw_qEPBHELs_ZustgK5Y53hgbwTrypxuezD61u9XTVe7BeidVrrqVV8RzFO0qJAIudOLgeFmkVXcYxJ8G6ZC29A6VeYFmige7xCTmqDRs_ibpPTx5vd0ZSXYXIJUm8zhQ8NnZjWl0wB6n4TxRf5990U7KeLb7K61CBIjREq615R8jE091yrXnBtOYnMqpSalU1qJ_7X"/>
+<p class="text-sm text-slate-500 leading-relaxed">
+                                Hi, I'm Sarah, a fashion enthusiast and stylist. I share my daily inspirations and tips on how to elevate your personal style.
+                            </p>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl border border-slate-200 dark:border-slate-800">
+<h3 class="text-sm font-black uppercase tracking-[0.2em] mb-6 border-l-4 border-primary pl-4">Categories</h3>
+<ul class="space-y-3">
+<li>
+<a class="flex items-center justify-between text-sm font-semibold hover:text-primary transition-colors py-1 group" href="#">
+<span>Fashion Trends</span>
+<span class="text-slate-400 group-hover:text-primary">(12)</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between text-sm font-semibold hover:text-primary transition-colors py-1 group" href="#">
+<span>Lifestyle</span>
+<span class="text-slate-400 group-hover:text-primary">(08)</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between text-sm font-semibold hover:text-primary transition-colors py-1 group" href="#">
+<span>Accessories</span>
+<span class="text-slate-400 group-hover:text-primary">(05)</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between text-sm font-semibold hover:text-primary transition-colors py-1 group" href="#">
+<span>Style Guide</span>
+<span class="text-slate-400 group-hover:text-primary">(15)</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between text-sm font-semibold hover:text-primary transition-colors py-1 group" href="#">
+<span>Editorial</span>
+<span class="text-slate-400 group-hover:text-primary">(03)</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl border border-slate-200 dark:border-slate-800">
+<h3 class="text-sm font-black uppercase tracking-[0.2em] mb-6 border-l-4 border-primary pl-4">Recent Posts</h3>
+<div class="space-y-6">
+<a class="flex gap-4 group" href="#">
+<img class="size-20 object-cover rounded-lg group-hover:opacity-80 transition-opacity" data-alt="Woman holding shopping bags" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBewW2xcuzGipblNS-prZyhhuHesb_NyuALctpPKpQK5lXY2h_lgqUfmBWToiI5ky6_0rP8_15fn6dPd2r75THabixk2ixTlS0p5QI4ecNgSATRPNC6acgXu9fCRMJq9Mh1WD-sbtzmtcsuvbF2ZDXBaX2SqzyP5q2tycv0iEXehQN5vAiXwox0QvuVoFrT8qQ6S-yglHxGRQYEqmjaJ65jz9u13AX7jY_nHc4V-J6Y7P5reTQArAPn-gBeihX5U3hXaPzrXpSQJ_zc"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold line-clamp-2 group-hover:text-primary transition-colors">The Best Luxury Shopping Districts in Paris</h4>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1 block">Oct 05, 2024</span>
+</div>
+</a>
+<a class="flex gap-4 group" href="#">
+<img class="size-20 object-cover rounded-lg group-hover:opacity-80 transition-opacity" data-alt="Man wearing stylish suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwk4RwYp4hRZu4VSGRTPtu1DZHJjCKpVUSjYJE5jZUqUho6zc-B1RWjIFtXzSCJUvEHAAQF7tFS8FtSgz4UeLX_YNsUmLKeRhzCMs7mAzwKnfC8AkejSpGH2UXQL3JD-RpcJyHtDV4m6RCXRS3Iu4ZXc2WAcEQioE-B116Nv1w3MUofCPNCMabq6Da3VJEGhopjr_d5R1mLX6gqDKx91BCS3gKNZWbNbHZo9Hm76piYHaNZ3F_2290Vum_OUP74hkgPCPmQee_LUBa"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold line-clamp-2 group-hover:text-primary transition-colors">How to Style a Classic Trench Coat for Any Occasion</h4>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1 block">Sep 28, 2024</span>
+</div>
+</a>
+<a class="flex gap-4 group" href="#">
+<img class="size-20 object-cover rounded-lg group-hover:opacity-80 transition-opacity" data-alt="Colorful street style fashion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALGzX3Zj-80Sm7kDhq7Je18RH2r1QxHiwJEzeC4EpT62l3dTrIoF0Kdck610RknbYRF7n_POlP9sGo7CHB9sOn169dEjVfir0oZp3ynra_JxwdxqJxMxH8YRZLbTJUJsa_RE0TzEURAaw0ieb4GWKWg7ZCN9sYOjQHDKYwi9CLki8mRkF7aej2pGDgJ6QTPG7Rp75bV5ngyjdCkGFHtquhZ95wFGmzqu6jmNgDeIhAPXyiskvS5QwHuPFiGB1eswQD-NbwyqUBCQWB"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold line-clamp-2 group-hover:text-primary transition-colors">Sustainable Fashion: Why it Matters More Than Ever</h4>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1 block">Sep 20, 2024</span>
+</div>
+</a>
+</div>
+</div>
+<div class="bg-primary p-8 rounded-xl text-black">
+<h3 class="text-sm font-black uppercase tracking-[0.2em] mb-4">Newsletter</h3>
+<p class="text-sm font-medium mb-6">Get the latest fashion news and exclusive offers delivered to your inbox.</p>
+<form class="space-y-3">
+<input class="w-full bg-white/20 border-black/10 rounded-lg placeholder:text-black/60 focus:ring-black focus:border-black text-sm py-3 px-4" placeholder="Your email address" type="email"/>
+<button class="w-full bg-black text-white font-black uppercase tracking-widest py-3 rounded-lg hover:bg-slate-900 transition-colors" type="submit">Subscribe</button>
+</form>
+</div>
+</aside>
+</div>
+</main>
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-4 lg:px-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<div class="space-y-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">layers</span>
+<h2 class="text-xl font-black uppercase tracking-tighter">FashionHub</h2>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">
+                            A premier destination for contemporary fashion, curated for those who appreciate high-end design and sustainable practices.
+                        </p>
+<div class="flex items-center gap-4">
+<a class="w-10 h-10 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-black">public</span>
+</a>
+<a class="w-10 h-10 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-black">alternate_email</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase tracking-widest mb-6">Quick Links</h4>
+<ul class="space-y-4 text-sm font-semibold text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Best Sellers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sale Items</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Store Locator</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase tracking-widest mb-6">Customer Care</h4>
+<ul class="space-y-4 text-sm font-semibold text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Contact Support</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns &amp; Refunds</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Size Guide</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase tracking-widest mb-6">Instagram Feed</h4>
+<div class="grid grid-cols-3 gap-2">
+<img class="w-full aspect-square object-cover rounded" data-alt="Instagram square fashion pose 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxGaBICLrxG-m_VnxMfiae_U0fOBy2zxBc-rCQKvhpmn6cgYQSDRDLTZocDdabGQsgBTCL5m7XI6a0MSdV0s2RcwUzqC0K3-Z8rgGfyRdun0sN65RFK3Hg7mECyxcuzy6iJMdRolSrCTyg1FeKy7z77Clxm9ALF6w3AJLHWpq_jTqrqjKwu4TyWAoYIAnb4zZvU5xeOgZBjDL2NAeVjtgiupV9vmEj1KVGPMwuFhIUiZPo5oL0bXB86jhTVbXrq8Q5pX2JWP50encX"/>
+<img class="w-full aspect-square object-cover rounded" data-alt="Instagram square fashion pose 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtfHJVxYa_VrD1DAPzSKiPAclYxc8btrv7Nu7FXDZghCQQYG36bUatGiWw0z2zPD-Vf9bYJm5eKznaQt0dLOBxIYtbqVgoY8591p2vXjRCtPZf80dShwbLUFxUqS8LWdZmryUpDF806zPVKbdob-OzHivtD_YonI1uoxSUuHdPOkknJ87B_6YuxHAfcKIKncdvsTVyXgDugT2rVVJbjtbuIcg6Gebrz7P29HU5r4C-uSGXySN6oN-wWi5VkunHt_oDIcHLWhwLTAeW"/>
+<img class="w-full aspect-square object-cover rounded" data-alt="Instagram square fashion pose 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAodRJ5CC0FZMBLb9LeQRVw2RWYbgv0cOWZKrZAuklynBwdeX4RSLSX1FyzeeapnKPmGAf8doGu7WtReBvle8x-wPwtpo7nTFXHgMYfJUqhTK4bCtxywtjd6J6xpKXuFLy1OHz9EHs7Wnh6owifJuHj4syEJpieBoBF020iKXnGlrfGxVQ2H_4t_6aN9WIk5HDCDrWhnreJsaNBoDgx16EfqQQy0uMqvh8dsbsRZ2gfP6p_rMHqZ_Dbt7XA7ymH5iKb4HrDee6_23vm"/>
+<img class="w-full aspect-square object-cover rounded" data-alt="Instagram square fashion pose 4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0j_DHIaArBodxsikh9rP7IjvAXpxoxreQLYJpmR2Ubj_XUlXUaQFK6bNtS7bWG_ySetV6xPv-C3e-JR70VQWwDLtwG2EpFISlYZCJ-RyBVtBj4prOy9Av082qi8ELb6aZH4n9kUdEWLYTMnWgsNqLuZnIlrK402b9NvGhw9d4piDhE90Kwc29HnABwm8e7HWuRiRiYl02Mn8gYa3tZy8KLSyPBMM-uOgSzlwobyXQ-gp77E_zLWvN7GtIT7j0Zs0RnQvRX94pd8Ie"/>
+<img class="w-full aspect-square object-cover rounded" data-alt="Instagram square fashion pose 5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJNhPC9TkX00sOrBciM9JDWPjTS8d-2bdeRS_0qcpVfhzPbp3NQRgatybKZW1rMUphkC5-vThNqrw2ZDHG6DxBTbrIYB6P0HnP1NmpfVor6lC-XlligTg9uP501s1XvKHHkogkvJjB98kK2AEbXUjM2X4pMu31qPx4J2RkfFuz6biTTtYdl4ABE5QcZcrO56k5RJ2noPCdzS_nS2PxVAktrUYCv5tpyStUMYu5-lpVeq8B2NHY4x0ZIA8iUm3-cfWV_5RJPim2yEF9"/>
+<img class="w-full aspect-square object-cover rounded" data-alt="Instagram square fashion pose 6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANu1Q9fsj5n3PT0bZurkKyrUgfavirXcn5DtvK2tldBCQ5gQYUqNP5VVErix-yqn4ocjBYxjLIokiLs9_SD5TktVAoBTiPTZN0-UxIUs1e9WBGFnoNRV53m_e8EHzmchu7alDSU24daQrzYp3zpWh3fH6MlTZbmAk6Jq_CQ4XVs91lJlBXe6yEEH9fSCEX087WHmhH2ohfjebpC0lXk4YVDVb5Xc8PXmvbVZmE-monipJIAySxcmA7noRvHR-6vGumYY1g-A-98fsJ"/>
+</div>
+</div>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">© 2024 FashionHub. All Rights Reserved.</p>
+<div class="flex items-center gap-6">
+<img class="h-6 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all" data-alt="Payment provider logos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-e_7IPOpzPRYid-juSkDW2Q4D1HK3mCPlrgk4IlS_TPOjFFo0KHh2IpSQ7QmFo7ObVFWhcSJ25C8vH06AfXZOhhF8zThQkLV6phvSA8kTb_oMijIgL1anPql5mbJs9i7kYQEhsg64oq8r3G7mV0ueWh54lP2eetHqcmliIuoaDS_adhbSPSaxrFk1wAKoJ2AY4g8SWQJ_PmWe9Wduk28n_7DEHqAqCnB8WLRkjQAlYBVnixqHEFx775Rr5Ic3H0J2r2ERG6vHgr-9"/>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

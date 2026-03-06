@@ -5,7 +5,7 @@ export const homeStaticData: () => RequiredDataFromCollectionSlug<'pages'> = () 
     slug: 'home',
     _status: 'published',
     hero: {
-      type: 'lowImpact',
+      type: 'premium',
       richText: {
         root: {
           type: 'root',
@@ -19,56 +19,23 @@ export const homeStaticData: () => RequiredDataFromCollectionSlug<'pages'> = () 
                   format: 0,
                   mode: 'normal',
                   style: '',
-                  text: 'Payload Ecommerce Template',
+                  text: 'Define Your Style, ',
                   version: 1,
-                },
-              ],
-              direction: 'ltr',
-              format: '',
-              indent: 0,
-              tag: 'h1',
-              version: 1,
-            },
-            {
-              type: 'paragraph',
-              children: [
-                {
-                  type: 'link',
-                  children: [
-                    {
-                      type: 'text',
-                      detail: 0,
-                      format: 0,
-                      mode: 'normal',
-                      style: '',
-                      text: 'Visit the admin dashboard',
-                      version: 1,
-                    },
-                  ],
-                  direction: 'ltr',
-                  fields: {
-                    linkType: 'custom',
-                    newTab: false,
-                    url: '/admin',
-                  },
-                  format: '',
-                  indent: 0,
-                  version: 2,
                 },
                 {
                   type: 'text',
                   detail: 0,
-                  format: 0,
+                  format: 1, // bold
                   mode: 'normal',
                   style: '',
-                  text: ' to make your account and seed content for your website.',
+                  text: 'Wear Your Passion.',
                   version: 1,
-                },
+                }
               ],
               direction: 'ltr',
-              format: '',
+              format: 'center',
               indent: 0,
-              textFormat: 0,
+              tag: 'h1',
               version: 1,
             },
           ],
@@ -78,12 +45,112 @@ export const homeStaticData: () => RequiredDataFromCollectionSlug<'pages'> = () 
           version: 1,
         },
       },
+      links: [
+        {
+          link: {
+            type: 'custom',
+            url: '/products',
+            label: 'Shop All Trends',
+            appearance: 'default',
+          },
+        },
+        {
+          link: {
+            type: 'custom',
+            url: '/categories',
+            label: 'Explore Collections',
+            appearance: 'outline',
+          },
+        },
+      ],
     },
-    layout: [],
+    layout: [
+      {
+        blockType: 'featureHighlights',
+        blockName: 'Features',
+      },
+      {
+        blockType: 'archive',
+        blockName: 'Trending Now',
+        populateBy: 'collection',
+        relationTo: 'products',
+        limit: 8,
+        introContent: {
+          root: {
+            type: 'root',
+            children: [
+              {
+                type: 'heading',
+                children: [
+                  {
+                    type: 'text',
+                    text: 'Trending Now',
+                    version: 1,
+                  }
+                ],
+                tag: 'h2',
+                version: 1,
+              }
+            ],
+            direction: 'ltr',
+            version: 1,
+          }
+        }
+      },
+      {
+        blockType: 'cta',
+        blockName: 'Newsletter Sign Up',
+        richText: {
+          root: {
+            type: 'root',
+            children: [
+              {
+                type: 'heading',
+                children: [
+                  {
+                    type: 'text',
+                    text: 'Join the Community',
+                    version: 1,
+                  }
+                ],
+                tag: 'h2',
+                version: 1,
+              },
+              {
+                type: 'paragraph',
+                children: [
+                  {
+                    type: 'text',
+                    text: 'Get 15% off your first order and exclusive access to new drops.',
+                    version: 1,
+                  }
+                ],
+                version: 1,
+              }
+            ],
+            direction: 'ltr',
+            version: 1,
+          }
+        },
+        links: [
+          {
+            link: {
+              type: 'custom',
+              url: '/create-account',
+              label: 'Sign Up Now',
+              appearance: 'default',
+            },
+          }
+        ],
+      }
+    ],
     meta: {
-      description: 'An open-source ecommerce site built with Payload and Next.js.',
-      title: 'Payload Ecommerce Template',
+      description: 'Lumina Fashion - Premium Contemporary Fashion for every style.',
+      title: 'Lumina Fashion | Premium Contemporary Fashion',
     },
     title: 'Home',
-  }
+
+  } as any
+
 }
+

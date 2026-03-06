@@ -1,15 +1,17 @@
-import type { CollectionSlug, GlobalSlug, Payload, PayloadRequest, File } from 'payload'
+import fs from 'fs'
+import path from 'path'
+import type { CollectionSlug, File, GlobalSlug, Payload, PayloadRequest } from 'payload'
 
+import { Address, Media, Transaction, VariantOption } from '@/payload-types'
 import { contactFormData } from './contact-form'
 import { contactPageData } from './contact-page'
-import { productHatData } from './product-hat'
-import { productTshirtData, productTshirtVariant } from './product-tshirt'
 import { homePageData } from './home'
 import { imageHatData } from './image-hat'
+import { imageHero1Data } from './image-hero-1'
 import { imageTshirtBlackData } from './image-tshirt-black'
 import { imageTshirtWhiteData } from './image-tshirt-white'
-import { imageHero1Data } from './image-hero-1'
-import { Address, Transaction, VariantOption } from '@/payload-types'
+import { productHatData } from './product-hat'
+import { productTshirtData, productTshirtVariant } from './product-tshirt'
 
 const collections: CollectionSlug[] = [
   'categories',
@@ -30,15 +32,24 @@ const collections: CollectionSlug[] = [
 const categories = ['Accessories', 'T-Shirts', 'Hats']
 
 const sizeVariantOptions = [
-  { label: 'Small', value: 'small' },
-  { label: 'Medium', value: 'medium' },
-  { label: 'Large', value: 'large' },
-  { label: 'X Large', value: 'xlarge' },
+  { label: 'S', value: 's' },
+  { label: 'M', value: 'm' },
+  { label: 'L', value: 'l' },
+  { label: 'XL', value: 'xl' },
+  { label: '2XL', value: '2xl' },
+  { label: '3XL', value: '3xl' },
+  { label: '4XL', value: '4xl' },
+  { label: '5XL', value: '5xl' },
 ]
 
 const colorVariantOptions = [
   { label: 'Black', value: 'black' },
   { label: 'White', value: 'white' },
+  { label: 'Red', value: 'red' },
+  { label: 'Blue', value: 'blue' },
+  { label: 'Green', value: 'green' },
+  { label: 'Yellow', value: 'yellow' },
+  { label: 'Grey', value: 'grey' },
 ]
 
 const globals: GlobalSlug[] = ['header', 'footer']
@@ -81,10 +92,6 @@ export const seed = async ({
 }): Promise<void> => {
   payload.logger.info('Seeding database...')
 
-  // we need to clear the media directory before seeding
-  // as well as the collections and globals
-  // this is because while `yarn seed` drops the database
-  // the custom `/api/seed` endpoint does not
   payload.logger.info(`— Clearing collections and globals...`)
 
   // clear the database
@@ -92,13 +99,9 @@ export const seed = async ({
     globals.map((global) =>
       payload.updateGlobal({
         slug: global,
-        data: {
-          navItems: [],
-        },
+        data: { navItems: [] },
         depth: 0,
-        context: {
-          disableRevalidate: true,
-        },
+        context: { disableRevalidate: true },
       }),
     ),
   )
@@ -115,127 +118,150 @@ export const seed = async ({
   await payload.delete({
     collection: 'users',
     depth: 0,
-    where: {
-      email: {
-        equals: 'customer@example.com',
-      },
-    },
+    where: { email: { equals: 'customer@example.com' } },
   })
 
   payload.logger.info(`— Seeding media...`)
 
   const [imageHatBuffer, imageTshirtBlackBuffer, imageTshirtWhiteBuffer, heroBuffer] =
     await Promise.all([
-      fetchFileByURL(
-        'https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/ecommerce/src/endpoints/seed/hat-logo.png',
-      ),
-      fetchFileByURL(
-        'https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/ecommerce/src/endpoints/seed/tshirt-black.png',
-      ),
-      fetchFileByURL(
-        'https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/ecommerce/src/endpoints/seed/tshirt-white.png',
-      ),
-      fetchFileByURL(
-        'https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/website/src/endpoints/seed/image-hero1.webp',
-      ),
+      fetchFileByURL('https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/ecommerce/src/endpoints/seed/hat-logo.png'),
+      fetchFileByURL('https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/ecommerce/src/endpoints/seed/tshirt-black.png'),
+      fetchFileByURL('https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/ecommerce/src/endpoints/seed/tshirt-white.png'),
+      fetchFileByURL('https://raw.githubusercontent.com/payloadcms/payload/refs/heads/main/templates/website/src/endpoints/seed/image-hero1.webp'),
     ])
 
-  const [
-    customer,
-    imageHat,
-    imageTshirtBlack,
-    imageTshirtWhite,
-    imageHero,
-    accessoriesCategory,
-    tshirtsCategory,
-    hatsCategory,
-  ] = await Promise.all([
+  const [customer, imageHat, imageTshirtBlack, imageTshirtWhite, imageHero] = await Promise.all([
     payload.create({
       collection: 'users',
-      data: {
-        name: 'Customer',
-        email: 'customer@example.com',
-        password: 'password',
-        roles: ['customer'],
-      },
+      data: { name: 'Customer', email: 'customer@example.com', password: 'password', roles: ['customer'] },
     }),
-    payload.create({
-      collection: 'media',
-      data: imageHatData,
-      file: imageHatBuffer,
-    }),
-    payload.create({
-      collection: 'media',
-      data: imageTshirtBlackData,
-      file: imageTshirtBlackBuffer,
-    }),
-    payload.create({
-      collection: 'media',
-      data: imageTshirtWhiteData,
-      file: imageTshirtWhiteBuffer,
-    }),
-    payload.create({
-      collection: 'media',
-      data: imageHero1Data,
-      file: heroBuffer,
-    }),
-    ...categories.map((category) =>
+    payload.create({ collection: 'media', data: imageHatData, file: imageHatBuffer }),
+    payload.create({ collection: 'media', data: imageTshirtBlackData, file: imageTshirtBlackBuffer }),
+    payload.create({ collection: 'media', data: imageTshirtWhiteData, file: imageTshirtWhiteBuffer }),
+    payload.create({ collection: 'media', data: imageHero1Data, file: heroBuffer }),
+  ])
+
+  const categoryDocs = await Promise.all(
+    categories.map((category) =>
       payload.create({
         collection: 'categories',
-        data: {
-          title: category,
-          slug: category,
-        },
+        data: { title: category, slug: category.toLowerCase().replace(/\s+/g, '-') },
       }),
     ),
-  ])
+  )
+  const accessoriesCategory = categoryDocs[0]
+  const tshirtsCategory = categoryDocs[1]
+  const hatsCategory = categoryDocs[2]
 
   payload.logger.info(`— Seeding variant types and options...`)
 
   const sizeVariantType = await payload.create({
     collection: 'variantTypes',
-    data: {
-      name: 'size',
-      label: 'Size',
-    },
+    data: { name: 'size', label: 'Size' },
   })
 
   const sizeVariantOptionsResults: VariantOption[] = []
-
   for (const option of sizeVariantOptions) {
     const result = await payload.create({
       collection: 'variantOptions',
-      data: {
-        ...option,
-        variantType: sizeVariantType.id,
-      },
+      data: { ...option, variantType: sizeVariantType.id },
     })
     sizeVariantOptionsResults.push(result)
   }
 
-  const [small, medium, large, xlarge] = sizeVariantOptionsResults
-
   const colorVariantType = await payload.create({
     collection: 'variantTypes',
-    data: {
-      name: 'color',
-      label: 'Color',
-    },
+    data: { name: 'color', label: 'Color' },
   })
 
-  const [black, white] = await Promise.all(
-    colorVariantOptions.map((option) => {
-      return payload.create({
-        collection: 'variantOptions',
-        data: {
-          ...option,
-          variantType: colorVariantType.id,
-        },
-      })
-    }),
-  )
+  const colorVariantOptionsResults: VariantOption[] = []
+  for (const option of colorVariantOptions) {
+    const result = await payload.create({
+      collection: 'variantOptions',
+      data: { ...option, variantType: colorVariantType.id },
+    })
+    colorVariantOptionsResults.push(result)
+  }
 
-  payload.logger.info(`— Seeding products...`)
+  const black = colorVariantOptionsResults.find(o => o.value === 'black')!
+  const white = colorVariantOptionsResults.find(o => o.value === 'white')!
+  const allColors = colorVariantOptionsResults
+  const allSizes = sizeVariantOptionsResults
+
+  payload.logger.info(`— Seeding POD products...`)
+
+  async function readLocalFile(filename: string): Promise<File> {
+    const filePath = path.join(process.cwd(), 'seed-images', filename)
+    const data = fs.readFileSync(filePath)
+    return {
+      name: filename,
+      data: Buffer.from(data),
+      mimetype: 'image/png',
+      size: data.byteLength,
+    }
+  }
+
+  const [podImg1, podImg2, podImg3] = await Promise.all([
+    readLocalFile('cyberpunk.png'),
+    readLocalFile('vintage.png'),
+    readLocalFile('minimalist.png'),
+  ])
+
+  const [podMedia1, podMedia2, podMedia3] = await Promise.all([
+    payload.create({ collection: 'media', data: { alt: 'Cyberpunk' }, file: podImg1 }),
+    payload.create({ collection: 'media', data: { alt: 'Vintage' }, file: podImg2 }),
+    payload.create({ collection: 'media', data: { alt: 'Minimalist' }, file: podImg3 }),
+  ])
+
+  const podThemes = [
+    { title: 'Cyberpunk Neon Horizon', slug: 'cyberpunk-neon', img: podMedia1, desc: 'Futuristic neon city. Size S-5XL, 7 colors.' },
+    { title: 'Lost Peaks National Park', slug: 'lost-peaks', img: podMedia2, desc: 'Vintage mountain lake. Size S-5XL, 7 colors.' },
+    { title: 'Minimalist Soul Abstract', slug: 'minimalist-soul', img: podMedia3, desc: 'Elegant line art. Size S-5XL, 7 colors.' },
+    { title: 'Retro Wave 80s Synth', slug: 'retro-wave', img: podMedia1, desc: '80s synthwave vibe. Size S-5XL, 7 colors.' },
+    { title: 'Kawaii Ramen Cat', slug: 'kawaii-cat', img: podMedia3, desc: 'Cute cat eating ramen. Size S-5XL, 7 colors.' },
+    { title: 'Dark Academia Library', slug: 'dark-academia', img: podMedia2, desc: 'Classic vintage books. Size S-5XL, 7 colors.' },
+    { title: 'Boho Moon Garden', slug: 'boho-moon', img: podMedia3, desc: 'Celestial floral art. Size S-5XL, 7 colors.' },
+    { title: 'Galactic Explorer', slug: 'galactic-explorer', img: podMedia1, desc: 'Epic space explorer. Size S-5XL, 7 colors.' },
+    { title: 'Urban Graffiti Edge', slug: 'urban-graffiti', img: podMedia1, desc: 'Bold street art. Size S-5XL, 7 colors.' },
+    { title: 'Zen Water Lily', slug: 'zen-meditation', img: podMedia3, desc: 'Peaceful zen stones. Size S-5XL, 7 colors.' },
+  ]
+
+  for (const theme of podThemes) {
+    const product = await payload.create({
+      collection: 'products',
+      depth: 0,
+      data: productTshirtData({
+        title: theme.title,
+        slug: theme.slug,
+        priceInUSD: 2499,
+        galleryImages: [{ image: theme.img }],
+        metaImage: theme.img as Media,
+        contentImage: imageHero,
+        variantTypes: [colorVariantType, sizeVariantType],
+        categories: [tshirtsCategory],
+        relatedProducts: [],
+      }),
+    })
+
+    for (const color of allColors) {
+      const variantPromises = allSizes.map(size =>
+        payload.create({
+          collection: 'variants',
+          depth: 0,
+          data: productTshirtVariant({
+            product,
+            variantOptions: [size, color],
+            inventory: 100,
+            priceInUSD: 2499,
+          }),
+        })
+      )
+      await Promise.all(variantPromises)
+    }
+  }
+
+  payload.logger.info(`— Seeding other products...`)
 
   const productHat = await payload.create({
     collection: 'products',
@@ -265,43 +291,16 @@ export const seed = async ({
     }),
   })
 
-  let hoodieID: number | string = productTshirt.id
-
-  if (payload.db.defaultIDType === 'text') {
-    hoodieID = `"${hoodieID}"`
+  // Basic variants for the core tshirt
+  for (const color of [black, white]) {
+    await Promise.all(allSizes.map(size =>
+      payload.create({
+        collection: 'variants',
+        depth: 0,
+        data: productTshirtVariant({ product: productTshirt, variantOptions: [size, color] }),
+      })
+    ))
   }
-
-  const [
-    smallTshirtHoodieVariant,
-    mediumTshirtHoodieVariant,
-    largeTshirtHoodieVariant,
-    xlargeTshirtHoodieVariant,
-  ] = await Promise.all(
-    [small, medium, large, xlarge].map((variantOption) =>
-      payload.create({
-        collection: 'variants',
-        depth: 0,
-        data: productTshirtVariant({
-          product: productTshirt,
-          variantOptions: [variantOption, white],
-        }),
-      }),
-    ),
-  )
-
-  await Promise.all(
-    [small, medium, large, xlarge].map((variantOption) =>
-      payload.create({
-        collection: 'variants',
-        depth: 0,
-        data: productTshirtVariant({
-          product: productTshirt,
-          variantOptions: [variantOption, black],
-          ...(variantOption.value === 'medium' ? { inventory: 0 } : {}),
-        }),
-      }),
-    ),
-  )
 
   payload.logger.info(`— Seeding contact form...`)
 
@@ -313,194 +312,25 @@ export const seed = async ({
 
   payload.logger.info(`— Seeding pages...`)
 
-  const [_, contactPage] = await Promise.all([
+  const [homePage] = await Promise.all([
     payload.create({
       collection: 'pages',
       depth: 0,
-      data: homePageData({
-        contentImage: imageHero,
-        metaImage: imageHat,
-      }),
+      data: homePageData({ contentImage: imageHero, metaImage: imageHat }),
     }),
     payload.create({
       collection: 'pages',
       depth: 0,
-      data: contactPageData({
-        contactForm: contactForm,
-      }),
+      data: contactPageData({ contactForm }),
     }),
   ])
 
   payload.logger.info(`— Seeding addresses...`)
 
-  const customerUSAddress = await payload.create({
+  await payload.create({
     collection: 'addresses',
     depth: 0,
-    data: {
-      customer: customer.id,
-      ...(baseAddressUSData as Address),
-    },
-  })
-
-  const customerUKAddress = await payload.create({
-    collection: 'addresses',
-    depth: 0,
-    data: {
-      customer: customer.id,
-      ...(baseAddressUKData as Address),
-    },
-  })
-
-  payload.logger.info(`— Seeding transactions...`)
-
-  const pendingTransaction = await payload.create({
-    collection: 'transactions',
-    data: {
-      currency: 'USD',
-      customer: customer.id,
-      paymentMethod: 'stripe',
-      stripe: {
-        customerID: 'cus_123',
-        paymentIntentID: 'pi_123',
-      },
-      status: 'pending',
-      billingAddress: baseAddressUSData,
-    },
-  })
-
-  const succeededTransaction = await payload.create({
-    collection: 'transactions',
-    data: {
-      currency: 'USD',
-      customer: customer.id,
-      paymentMethod: 'stripe',
-      stripe: {
-        customerID: 'cus_123',
-        paymentIntentID: 'pi_123',
-      },
-      status: 'succeeded',
-      billingAddress: baseAddressUSData,
-    },
-  })
-
-  let succeededTransactionID: number | string = succeededTransaction.id
-
-  if (payload.db.defaultIDType === 'text') {
-    succeededTransactionID = `"${succeededTransactionID}"`
-  }
-
-  payload.logger.info(`— Seeding carts...`)
-
-  // This cart is open as it's created now
-  const openCart = await payload.create({
-    collection: 'carts',
-    data: {
-      customer: customer.id,
-      currency: 'USD',
-      items: [
-        {
-          product: productTshirt.id,
-          variant: mediumTshirtHoodieVariant.id,
-          quantity: 1,
-        },
-      ],
-    },
-  })
-
-  const oldTimestamp = new Date('2023-01-01T00:00:00Z').toISOString()
-
-  // Cart is abandoned because it was created long in the past
-  const abandonedCart = await payload.create({
-    collection: 'carts',
-    data: {
-      currency: 'USD',
-      createdAt: oldTimestamp,
-      items: [
-        {
-          product: productHat.id,
-          quantity: 1,
-        },
-      ],
-    },
-  })
-
-  // Cart is purchased because it has a purchasedAt date
-  const completedCart = await payload.create({
-    collection: 'carts',
-    data: {
-      customer: customer.id,
-      currency: 'USD',
-      purchasedAt: new Date().toISOString(),
-      subtotal: 7499,
-      items: [
-        {
-          product: productTshirt.id,
-          variant: smallTshirtHoodieVariant.id,
-          quantity: 1,
-        },
-        {
-          product: productTshirt.id,
-          variant: mediumTshirtHoodieVariant.id,
-          quantity: 1,
-        },
-      ],
-    },
-  })
-
-  let completedCartID: number | string = completedCart.id
-
-  if (payload.db.defaultIDType === 'text') {
-    completedCartID = `"${completedCartID}"`
-  }
-
-  payload.logger.info(`— Seeding orders...`)
-
-  const orderInCompleted = await payload.create({
-    collection: 'orders',
-    data: {
-      amount: 7499,
-      currency: 'USD',
-      customer: customer.id,
-      shippingAddress: baseAddressUSData,
-      items: [
-        {
-          product: productTshirt.id,
-          variant: smallTshirtHoodieVariant.id,
-          quantity: 1,
-        },
-        {
-          product: productTshirt.id,
-          variant: mediumTshirtHoodieVariant.id,
-          quantity: 1,
-        },
-      ],
-      status: 'completed',
-      transactions: [succeededTransaction.id],
-    },
-  })
-
-  const orderInProcessing = await payload.create({
-    collection: 'orders',
-    data: {
-      amount: 7499,
-      currency: 'USD',
-      customer: customer.id,
-      shippingAddress: baseAddressUSData,
-      items: [
-        {
-          product: productTshirt.id,
-          variant: smallTshirtHoodieVariant.id,
-          quantity: 1,
-        },
-        {
-          product: productTshirt.id,
-          variant: mediumTshirtHoodieVariant.id,
-          quantity: 1,
-        },
-      ],
-      status: 'processing',
-      transactions: [succeededTransaction.id],
-    },
+    data: { customer: customer.id, ...(baseAddressUSData as Address) },
   })
 
   payload.logger.info(`— Seeding globals...`)
@@ -510,27 +340,9 @@ export const seed = async ({
       slug: 'header',
       data: {
         navItems: [
-          {
-            link: {
-              type: 'custom',
-              label: 'Home',
-              url: '/',
-            },
-          },
-          {
-            link: {
-              type: 'custom',
-              label: 'Shop',
-              url: '/shop',
-            },
-          },
-          {
-            link: {
-              type: 'custom',
-              label: 'Account',
-              url: '/account',
-            },
-          },
+          { link: { type: 'custom', label: 'Home', url: '/' } },
+          { link: { type: 'custom', label: 'Shop', url: '/shop' } },
+          { link: { type: 'custom', label: 'Account', url: '/account' } },
         ],
       },
     }),
@@ -538,36 +350,8 @@ export const seed = async ({
       slug: 'footer',
       data: {
         navItems: [
-          {
-            link: {
-              type: 'custom',
-              label: 'Admin',
-              url: '/admin',
-            },
-          },
-          {
-            link: {
-              type: 'custom',
-              label: 'Find my order',
-              url: '/find-order',
-            },
-          },
-          {
-            link: {
-              type: 'custom',
-              label: 'Source Code',
-              newTab: true,
-              url: 'https://github.com/payloadcms/payload/tree/main/templates/website',
-            },
-          },
-          {
-            link: {
-              type: 'custom',
-              label: 'Payload',
-              newTab: true,
-              url: 'https://payloadcms.com/',
-            },
-          },
+          { link: { type: 'custom', label: 'Admin', url: '/admin' } },
+          { link: { type: 'custom', label: 'Find my order', url: '/find-order' } },
         ],
       },
     }),

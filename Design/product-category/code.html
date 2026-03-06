@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fashion Collection | Woodmart Style</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#111111",
+                        accent: "#6DBB9A",
+                        "background-light": "#ffffff",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        display: ["Montserrat", "sans-serif"],
+                        serif: ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Montserrat', sans-serif; }
+        .product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+        .product-actions { transition: all 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-100 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full">
+<span class="material-icons-outlined">menu</span>
+</button>
+<span class="text-xs font-bold tracking-widest uppercase hidden sm:block">MENU</span>
+</div>
+<div class="flex-shrink-0">
+<h1 class="text-2xl font-black tracking-tighter uppercase">WOODMART.</h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="p-2 relative">
+<span class="material-icons-outlined">search</span>
+</button>
+<button class="p-2 relative">
+<span class="material-icons-outlined">favorite_border</span>
+<span class="absolute top-0 right-0 h-4 w-4 bg-accent text-[10px] text-white flex items-center justify-center rounded-full">0</span>
+</button>
+<button class="p-2 relative flex items-center gap-1">
+<span class="material-icons-outlined">shopping_bag</span>
+<span class="text-sm font-bold">0</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<header class="relative bg-[#00A862] dark:bg-[#007a46] min-h-[450px] flex items-center justify-center text-center overflow-hidden">
+<div class="absolute inset-0 opacity-40">
+<img alt="Fashion background" class="w-full h-full object-cover mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPiJd-UtcRDJHrC5-QmPZyksFDAUfx3d8LlXk5ieYsz5_pgny1KsyZCFZR3aaTFAnQ2WQf279x_eF-iI0tO1SZMGIwN2P53Voz0dcGs9E4me0B9DOe-t1OfPk7o5tjbtrZ6FZJY73O6bKDHkmJmChLH7ZbbPK3rj4eG-Sb3b4zG2o6JKmBndj8AQ5s4TJdtq9eckdo7dc2sZWg2fSVqAsAZJZy9ekbxumaERCB5Axby5RF2ACPZc-BUVHwZqZwZR7d2Z9J_iFw9svZ"/>
+</div>
+<div class="relative z-10 px-4">
+<h2 class="text-8xl md:text-[140px] font-black text-white leading-none tracking-tighter mb-4">COLOR</h2>
+<p class="max-w-2xl mx-auto text-white text-opacity-90 text-sm md:text-base mb-10 font-medium">
+                Convallis interdum purus adipiscing dis parturient posuere ac a quam a eleifend montes parturient posuere curae tempor.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="px-10 py-4 bg-white text-black font-bold uppercase text-xs tracking-widest hover:bg-black hover:text-white transition-all">Read More</button>
+<button class="px-10 py-4 border-2 border-white text-white font-bold uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all">Open Shop</button>
+</div>
+</div>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-3">
+<div class="relative h-[300px] bg-[#FFC167] overflow-hidden group">
+<div class="absolute inset-0 flex items-center">
+<img alt="Woman collection" class="h-full w-full object-contain object-right transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5qCWTNM11W8AnFAFWGGSHAXw1yjGUoMer4zmR1FRr6owu2xJeQX1MBD9DboBUaJGA2UTPkRPDqws4HZDHF8r1J_2FwIahVYs36uyp1LyjXYPXDLcaX8G2dK9Aoz5upV_fC9RS0Ta3Ft3iuE50SEgxZ9bHATuCvQ0AOR8yKidnDzjRWT8C7NHGUNKmgWcjY2e4kjxu-Q6wgabTB5r3VzGVVR2fbvpem3wKFOzcSFDfjg9qb-JveFkiTNG3Wdnzk8cd-K16nGkFCgO7"/>
+</div>
+<div class="relative z-10 p-10 h-full flex flex-col justify-center">
+<h3 class="text-3xl font-bold text-white mb-2 leading-tight uppercase tracking-tighter">Woman<br/>Collection</h3>
+<p class="text-white text-opacity-80 text-xs mb-4 max-w-[150px]">Laculis velit dictum ligul elementum diam.</p>
+<a class="text-white text-xs font-black underline underline-offset-4 uppercase tracking-wider" href="#">Read More</a>
+</div>
+</div>
+<div class="relative h-[300px] bg-[#29C0F1] overflow-hidden group">
+<div class="absolute inset-0 flex items-center">
+<img alt="Man collection" class="h-full w-full object-contain object-right transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs2BdLOy9_8ufoCSXbnXyal0PzcasKKBLl_PWPQCH14gFQFamHZqQ5wn61gqZd0YokrJx0Jd3fnEm_QeziSBAlyL-6g0cUtIp9Lq3iGnFbELejXoSJGTc6IqWVb7rYExN9GuZivZPH9RSNcj8QMb0wuL_mA0v0wkHHlaul3NewoQlqIhNMv73KbS8qZ5aTE7JAdi4UvduX1pAZQ2ZKDGfWeDFmjiTSzUSiLYIYSSwtrypUKNhKPkGp_o4DTjO7q6qQbSh6fRpcRHI2"/>
+</div>
+<div class="relative z-10 p-10 h-full flex flex-col justify-center">
+<h3 class="text-3xl font-bold text-white mb-2 leading-tight uppercase tracking-tighter">Man's<br/>Collection</h3>
+<p class="text-white text-opacity-80 text-xs mb-4 max-w-[150px]">Dictumst oddio mrtattis sit a nisi justo.</p>
+<a class="text-white text-xs font-black underline underline-offset-4 uppercase tracking-wider" href="#">Read More</a>
+</div>
+</div>
+<div class="relative h-[300px] bg-[#F9D4D9] overflow-hidden group">
+<div class="absolute inset-0 flex items-center">
+<img alt="Kid collection" class="h-full w-full object-contain object-right transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDICj_huD4VDCAf2aKh6CqOdYHldQQLlu8vY0frcJfLOr8ME3qF9VHwEc95G_mojrwiJAU1SnpeybnQvtcl1_v6Gh1poWwybR02H-m8XkwWegUPUVu1aPQFYey5S2qzubJCS288jIujNX5olNRZpb6Q0QnC1RKxrpSPZ9TDRokU3fjoMvJD5FMk4EEdjHIjSxl1mgkVDCVjygZI3lyXYUnX86zGDwjAsLD18LSxK0mCuBjhBBHqI8eodvMC1sVyUrbxXMaytezLBANA"/>
+</div>
+<div class="relative z-10 p-10 h-full flex flex-col justify-center">
+<h3 class="text-3xl font-bold text-white mb-2 leading-tight uppercase tracking-tighter">Kid's<br/>Collection</h3>
+<p class="text-white text-opacity-80 text-xs mb-4 max-w-[150px]">A etiam eleifend accumn sanmi aliquet.</p>
+<a class="text-white text-xs font-black underline underline-offset-4 uppercase tracking-wider" href="#">Read More</a>
+</div>
+</div>
+</section>
+<main class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<p class="text-xs font-bold tracking-[0.2em] text-gray-400 dark:text-gray-500 uppercase mb-3">See Our Collection</p>
+<h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4 uppercase tracking-tight">Latest Products</h2>
+<div class="w-16 h-[2px] bg-accent mx-auto mb-6"></div>
+<p class="text-gray-500 dark:text-gray-400 text-sm max-w-xl mx-auto">There are many variations of passages of lorem ipsum available.</p>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+<div class="group product-card">
+<div class="relative bg-[#A0D4E7] dark:bg-slate-800 overflow-hidden aspect-[4/5]">
+<img alt="Sweater Wide Sleeve" class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsRUhtcvasEpkj5dSn2LqoIFgrYULZVqFK8pzXu8yA59qe9ZCIwh_rvm0CDn5jcYZKFK1iA3eWOm8gFFyBpXkmwYfdEHManBKZMYFVeSBWges_pe1u9pugGc4utspY8P2ZxsXqrMnb--wySpzcBPd5wdIO2AXNUijPYEmd0eZOUJQUl4OKaLYQNInxraOjiHd3Y2W1kqedXsiLF9jajf-Siba95Lq-Bs3M9gWEMaMY8n7DnYSr3d-X8EzBHc2t6xVvNVebrrsqqfIn"/>
+<button class="absolute top-4 right-4 bg-white dark:bg-slate-700 p-2 rounded-full shadow-sm hover:text-red-500 transition-colors">
+<span class="material-icons-outlined text-sm">favorite_border</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<button class="bg-accent text-white p-3 hover:bg-black transition-colors flex items-center justify-center">
+<span class="material-icons-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="mt-6 text-center">
+<h3 class="font-bold text-gray-900 dark:text-white group-hover:text-accent transition-colors">Sweater Wide Sleeve</h3>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-widest">Fashion Colored</p>
+<p class="mt-2 text-accent font-bold">$599.00</p>
+</div>
+</div>
+<div class="group product-card">
+<div class="relative bg-[#F9EBD1] dark:bg-slate-800 overflow-hidden aspect-[4/5]">
+<img alt="Wlouse with Ruffle" class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUte7_y1kxe9e06QqnUJ-yAWe1v5saj2Q0ltXHAndoyb3iThg2U1brwtdiobVPjUqAbbyAiVsH74uLhLe8f5dDpylg0o_aKoO5CkT17YeG7Ex6rFwjamEyx6OB2VWCGiKJUeTOjdfgQBEeYqf4EXuTLcsynwOA_DWImnw-C-2xDIZ57Wu6m7T67rvTPE45TJ6v44bqm141ZwOEizQNc91q3XsaoCtltO-KH6SslnlJqddgPUGdcMslpctCj9ATZSAYh5_EfHU7cuzG"/>
+<button class="absolute top-4 right-4 bg-white dark:bg-slate-700 p-2 rounded-full shadow-sm hover:text-red-500 transition-colors">
+<span class="material-icons-outlined text-sm">favorite_border</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<button class="bg-accent text-white p-3 hover:bg-black transition-colors flex items-center justify-center">
+<span class="material-icons-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="mt-6 text-center">
+<h3 class="font-bold text-gray-900 dark:text-white group-hover:text-accent transition-colors">Wlouse with Ruffle</h3>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-widest">Fashion Flat</p>
+<p class="mt-2 text-accent font-bold">$120.00</p>
+</div>
+</div>
+<div class="group product-card">
+<div class="relative bg-[#B6CE8E] dark:bg-slate-800 overflow-hidden aspect-[4/5]">
+<img alt="Flowers Ring Detail" class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMCPF-ygpheKuizGylH9ppCUARavKkDL5pEyAdrdIc51z0aUfmSU9yTw0A9wbJhVE_fHh89gZCJZ54kR7yQbMV0ykERvJfLl0tRXPeuxBVYwEtZCnXhD4z20DQw71smZ0kkVy1wqcDGxV1sXZm_tov-wQMCLg6rl4Q3JygGwk1Cs-TWRKAPW6jdtFYHFjjvL4gSvLx2UYQIXGDDxXlWM9neC4EdEaeMI03CNEn65SIvMlBWQ2fSJcChP7qEC6dw_6a7bZZjjGbJzEo"/>
+<button class="absolute top-4 right-4 bg-white dark:bg-slate-700 p-2 rounded-full shadow-sm hover:text-red-500 transition-colors">
+<span class="material-icons-outlined text-sm">favorite_border</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<button class="bg-accent text-white p-3 hover:bg-black transition-colors flex items-center justify-center">
+<span class="material-icons-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="mt-6 text-center">
+<h3 class="font-bold text-gray-900 dark:text-white group-hover:text-accent transition-colors">Flowers Ring Detail</h3>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-widest">Fashion Colored</p>
+<p class="mt-2 text-accent font-bold">$599.00</p>
+</div>
+</div>
+<div class="group product-card">
+<div class="relative bg-gray-100 dark:bg-slate-800 overflow-hidden aspect-[4/5]">
+<img alt="Oversized Long T-Shirt" class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGQxq6TNlolPPeP1M0tdqWeQtUvFPKI2vctFz32LMLWt_RdSNDJ442ELvo4JkO3SWnd8j4eolC8ZgE36Pv0AHLmro0nAXYLRJm_1QCxEPNctlZ3A-5Ipz2BndcEl9yJpyzIzldQ6CngRQa2CbvJX4tJafaS3i0iqeV8qzLWQVgpf7vfLZNZ5qF0v_Sx_dBcyGHAQSZcGzme12qGeRf4MYmDOG1FJ1EjJr-VVaXDuVuf-3MkInDwMC5PmX3Yd9NplSaW-xatNpZ8WMU"/>
+<button class="absolute top-4 right-4 bg-white dark:bg-slate-700 p-2 rounded-full shadow-sm hover:text-red-500 transition-colors">
+<span class="material-icons-outlined text-sm">favorite_border</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<button class="bg-accent text-white p-3 hover:bg-black transition-colors flex items-center justify-center">
+<span class="material-icons-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="mt-6 text-center">
+<h3 class="font-bold text-gray-900 dark:text-white group-hover:text-accent transition-colors">Oversized Long T-Shirt</h3>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-widest">Fashion Flat</p>
+<p class="mt-2 text-accent font-bold">$99.00</p>
+</div>
+</div>
+<div class="group product-card">
+<div class="relative bg-[#E37E3E] dark:bg-slate-800 overflow-hidden aspect-[4/5]">
+<img alt="Trilby Narrow Band" class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX2ZZggVmwZpZIhWj0RvDyYyCS1hJZCCDSJT8kJ_VIdsqHtc7gSGsublFH1qVJFLTJ8HmekEfmbzKN80ofcdgbrvsBgWp0b16wwRfupccdiS2rNLlA4SLFH-PJXS3iFiFCKrg0Ewg_ps3Suys1Cy2sEvgzZmgfrRa9H7wcB3SFLFFxb8l1sE4_jkH9JOT3FQigcxwMKZDsnOO6r34U8exFliNqZxeI7YYrdePrGpFa1a-2w7pqx3KuVW2audEyUWMiW3iSvG2-QvJM"/>
+<button class="absolute top-4 right-4 bg-white dark:bg-slate-700 p-2 rounded-full shadow-sm hover:text-red-500 transition-colors">
+<span class="material-icons-outlined text-sm">favorite_border</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<button class="bg-accent text-white p-3 hover:bg-black transition-colors flex items-center justify-center">
+<span class="material-icons-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="mt-6 text-center">
+<h3 class="font-bold text-gray-900 dark:text-white group-hover:text-accent transition-colors">Trilby Narrow Band</h3>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-widest">Fashion Colored</p>
+<p class="mt-2 text-accent font-bold">$599.00</p>
+</div>
+</div>
+<div class="group product-card">
+<div class="relative bg-gray-100 dark:bg-slate-800 overflow-hidden aspect-[4/5]">
+<img alt="Wini Dress Top Layer" class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGwRcJ05vY0Gli1qikwGOQJzUUAi0NS-bHyget477u4u1o_qTMLjuUjy2ErqTb7NpBi3SSAfPeqB-lYMhPP_t6CecRPwHz45y_d-RE2jsaD170ixVnO-0KAnApCft0fUzIqCTywhotKqJwcdFF7BQ33oSKJJkF6VLybfHbL_IW-VcZKR83-nhA_lRVeCD4PkgRuO503klMn7uf-pzGOS-MZcFCECOF-bkv8BFwiCgD056wAtKfo787cun86WXnbf8t_RPJu1ejgsDq"/>
+<button class="absolute top-4 right-4 bg-white dark:bg-slate-700 p-2 rounded-full shadow-sm hover:text-red-500 transition-colors">
+<span class="material-icons-outlined text-sm">favorite_border</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<button class="bg-accent text-white p-3 hover:bg-black transition-colors flex items-center justify-center">
+<span class="material-icons-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="mt-6 text-center">
+<h3 class="font-bold text-gray-900 dark:text-white group-hover:text-accent transition-colors">Wini Dress Top Layer</h3>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-widest">Fashion Flat</p>
+<p class="mt-2 text-accent font-bold">$199.00</p>
+</div>
+</div>
+</div>
+<div class="text-center mt-32 mb-16">
+<p class="text-xs font-bold tracking-[0.2em] text-gray-400 dark:text-gray-500 uppercase mb-3">See Our Collection</p>
+<h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4 uppercase tracking-tight">Top Visited Categories</h2>
+<div class="w-16 h-[2px] bg-accent mx-auto mb-6"></div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-32">
+<div class="relative aspect-square overflow-hidden group">
+<img alt="Furniture" class="w-full h-full object-cover bg-[#E7B4C4]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq3ItLyb3x6b9w4qx2Q47BJ3N49X5IwjEPhMqV4ZF5UqR2h2I3bxLT4hmxRuV5j6W2D91f9Iqy1oSih4YrJSfQZ6LOwlPCsugLWnR1wUiBtvZgAsM85_I7QzSmTZ1opVmGZakQ-8VwHp3DeSvQBrUCD4NVnA0bXgpLckFHbdEJNiKnuGEx41V6VDXM5wW-RXQYQT2Bx4XOw-Uoco0P_Akzdc228jR5rxdl-L3H5XVSafzHonz6nvii8rdPcouKdWJIlNkePo0aSDX_"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-all"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+<h4 class="text-2xl font-bold uppercase tracking-tight mb-1">Furniture</h4>
+<p class="text-xs font-medium opacity-80 uppercase tracking-widest">33 Products</p>
+</div>
+</div>
+<div class="relative aspect-square overflow-hidden group">
+<img alt="Toys" class="w-full h-full object-cover bg-[#89C9D1]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGESUtiVA-PL8isIgj2p2VGC6NFcc7aDS6lH64CYpsUFQ5EUMDZZhO7_JyOFxqEPHss_Q0JAiHClERjT_9M-gNgSmfXNeUqaxBOQGGG-Lyj7Cg0OxxpLXoWzI_odh79IQ7VtsI_QqyWZwWcTxnB0LTtHA8F_TO9cdImlbDMCIrJ4MLGbh6lsHwWuC2DTTcvXQVR1PDeZFHwCBuoA2Uvwy3gm2K7ZB2V-qUDPh_dQwmE2KrH2FX64MjQDfu57_2oUwLi_ukMqKI7hH4"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-all"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+<h4 class="text-2xl font-bold uppercase tracking-tight mb-1">Toys</h4>
+<p class="text-xs font-medium opacity-80 uppercase tracking-widest">12 Products</p>
+</div>
+</div>
+<div class="relative aspect-square overflow-hidden group">
+<img alt="Lighting" class="w-full h-full object-cover bg-[#A9C152]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTp19dcMsToAcAO8dNpNzgEpGUqYAALcm_1AwSkLfZSbqUxGC04VILZ8YBvtWEUekXcyvpLk6tQCds5619buFbCctfm3cpJWYwYNGzJ_Xa5pWQOsz3axtuLwjqBLzK4tFLvZiA1OIdvoo_XIhciqfdjU4DFMmGEkR6-rPyy6tB1GRayoOrwJCAAztEZ1WYyF5cmufdDa6OpN57qCnrucNE9elD1puow4zAz6haIc3D6UnQOM_ZDNIVlyJ-VD_N7YxVCLTAPkWI7roI"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-all"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+<h4 class="text-2xl font-bold uppercase tracking-tight mb-1">Lighting</h4>
+<p class="text-xs font-medium opacity-80 uppercase tracking-widest">17 Products</p>
+</div>
+</div>
+<div class="relative aspect-square overflow-hidden group">
+<img alt="Accessories" class="w-full h-full object-cover bg-[#EEC954]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJW3vUWHEm5MQpPkdN5hhIOhRF7mmtfVHsYokJMn_USG4zXycAfqTSf0rrmICFNvCihQrSRsu0lUF-Ju-I_JeCQzj2xqpkTMcFjHVbVSSog_pwd3TBaALRxEAno6ePzphpd58KCaFwiInInVBXPKKg3NQ5xdG5fBR7JhVN5jkn9AbA0QzsuX96VzJSwfpGfWSLhagMVd9GOYfYQVDh3Y8g6ry_8fUERavzsy4SYsx0VIvphzQIjGpfgF83pBYoFXvrRbVRMJa6rc4X"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-all"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+<h4 class="text-2xl font-bold uppercase tracking-tight mb-1">Accessories</h4>
+<p class="text-xs font-medium opacity-80 uppercase tracking-widest">12 Products</p>
+</div>
+</div>
+</div>
+<div class="text-center mb-16">
+<p class="text-xs font-bold tracking-[0.2em] text-gray-400 dark:text-gray-500 uppercase mb-3">See Our Collection</p>
+<h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4 uppercase tracking-tight">How We Work</h2>
+<div class="w-16 h-[2px] bg-accent mx-auto mb-6"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-32">
+<div class="flex gap-6">
+<span class="text-6xl font-black text-accent opacity-50">01.</span>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white uppercase mb-4 tracking-tight">Shop Feature 1</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">Massa a erat nam aliquam condimenti tum in cum proin.</p>
+<a class="text-xs font-bold text-gray-900 dark:text-white underline underline-offset-4 uppercase tracking-widest hover:text-accent transition-colors" href="#">Read More</a>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="text-6xl font-black text-accent opacity-50">02.</span>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white uppercase mb-4 tracking-tight">Shop Feature 2</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">Adipiscing proin lobortis nunc luctus conubia ac facilisi.</p>
+<a class="text-xs font-bold text-gray-900 dark:text-white underline underline-offset-4 uppercase tracking-widest hover:text-accent transition-colors" href="#">Read More</a>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="text-6xl font-black text-accent opacity-50">03.</span>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white uppercase mb-4 tracking-tight">Shop Feature 3</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">Ulamcorper parturient adipiscing nisi rutrum eleifend class.</p>
+<a class="text-xs font-bold text-gray-900 dark:text-white underline underline-offset-4 uppercase tracking-widest hover:text-accent transition-colors" href="#">Read More</a>
+</div>
+</div>
+</div>
+</main>
+<section class="border-t border-gray-100 dark:border-slate-800 pt-16">
+<div class="text-center mb-10 px-4">
+<p class="text-xs font-bold tracking-[0.2em] text-gray-400 dark:text-gray-500 uppercase mb-3">See Our Collection</p>
+<h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6 uppercase tracking-tight">Woodmart on Instagram</h2>
+<div class="w-16 h-[2px] bg-accent mx-auto mb-8"></div>
+<a class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-widest hover:text-accent flex items-center justify-center gap-2" href="#">
+                FOLLOW US ON INSTAGRAM
+                <span class="material-icons-outlined text-sm">open_in_new</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 overflow-hidden">
+<div class="aspect-square bg-slate-200 dark:bg-slate-800 overflow-hidden relative group">
+<img alt="Instagram 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJbrnmr-fs_YqFKn_wxP9o64lwXeNLbGLv1ZYkdwuWdyZrgympd8yufLcXcMAryTCokEVHfXuXdJ0Q3FL46DIPTUBVaihOxFmJ4SgFGNVi0v4g2XhJ3a8GOMMneQbzvF7e5LeRx7oGd532-vjImdUDq1wwN0RKZVXW-EiGhhpqprgYGQos9Eyr-RmHDCRJcSpNxKtl2jWFcw49YdFzrIgrQ2EHDJ0qqjYsByNemDBHmh9NhI2Sl8Wxr1lZYIaQTDVYOjSjim7I1iUt"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-icons-outlined text-white text-3xl">camera_alt</span>
+</div>
+</div>
+<div class="aspect-square bg-slate-200 dark:bg-slate-800 overflow-hidden relative group">
+<img alt="Instagram 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWX_AtEuc4OmVo136cTUP1eN4d-tyo6pFJPJJs0cfxJCWWU8evBzeKcYJJoYBvH_-bamoqmH4Y-fMeTz3PeFeWmv-x4bpmnyXmgmNqXeyyEz-YHqB94SDCXzJuI8VO7G3bkIo1k0LNcxHOyaNyq3GGyF0LV2UO3vzYY4y-lNjnjduhZ0dVMvzIRFI0y56iV8RD-laJLzmBbt3aIxbIT_GGyxO6295IaV3VtFt5QFk-dKj_DSb1fp5I2zoA9rhHkbJpUX6jl6ZFWG6W"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-icons-outlined text-white text-3xl">camera_alt</span>
+</div>
+</div>
+<div class="aspect-square bg-slate-200 dark:bg-slate-800 overflow-hidden relative group">
+<img alt="Instagram 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl-4QYaM_7hZEIpyionGdjyR8ahcEnQGVgSS_lpLot25_rZrwmG7c_KMYdGYxMQZPMF6GWlygZhsxluu0Oyc0I_VOEGGafnfqJlOHTx3qsG0LCuqJ7CbD5LdLUt6P-Ve7XOuopGLhCWRZcRtjxUKwjKQkya7_-xc6dpmUa9iETTnp7omy0-HW2THT8s0dQvRYSDuSVeq28YKCQTQ7uPcX0RkW3bCQ5l5bZFT4sMDwH42L9JNmi2bZBF2M8LXhsUj7ovT4KLhYEecbq"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-icons-outlined text-white text-3xl">camera_alt</span>
+</div>
+</div>
+<div class="aspect-square bg-slate-200 dark:bg-slate-800 overflow-hidden relative group">
+<img alt="Instagram 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkHeAe2k7QWKxS69P-C5SWZHYTMxqaieg-JQ7Li81EqUzVhotxIj0_kbTCk3IUmKkzWyjOI6DnSYALpNYKtRLYQYx8HIgBKVqmD3hDWjM5LsIpQTVGKgzMU7EUbs2NCNhH1aN6Gtfq-AwDydupWPKO7y1_PT0iv68OxRrdS5SW95kZwdFqLodLGNX70aHyd119p4HYwSZmjo4T2gJtyjv2_1JahTWqvs4aX_mRoAzAdtIY8D75j98HFH0PZnF-grNXkOKs-E37mY5T"/>
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-icons-outlined text-white text-3xl">camera_alt</span>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-white dark:bg-slate-900 py-16 px-4 border-t border-gray-100 dark:border-slate-800">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<h3 class="text-xl font-black uppercase tracking-tighter mb-6">WOODMART.</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-6">Condimentum volupat parturient ac curae montes purus parturient posuere curae tempor ac dis eleifend a quam.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:bg-accent hover:text-white transition-all" href="#">FB</a>
+<a class="w-10 h-10 border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:bg-accent hover:text-white transition-all" href="#">TW</a>
+<a class="w-10 h-10 border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:bg-accent hover:text-white transition-all" href="#">IG</a>
+<a class="w-10 h-10 border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:bg-accent hover:text-white transition-all" href="#">YT</a>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-[0.2em] mb-6">Useful Links</h4>
+<ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-accent transition-colors" href="#">Shipping Policy</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Terms &amp; Conditions</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Refund Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-[0.2em] mb-6">Quick Shop</h4>
+<ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-accent transition-colors" href="#">Women's Fashion</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Men's Accessories</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">New Arrivals</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Best Sellers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-[0.2em] mb-6">Newsletter</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Get 10% off your first order by subscribing.</p>
+<form class="flex">
+<input class="w-full bg-gray-100 dark:bg-slate-800 border-none px-4 py-3 text-sm focus:ring-1 focus:ring-accent" placeholder="Your email address" type="email"/>
+<button class="bg-accent text-white px-6 font-bold text-xs uppercase tracking-widest hover:bg-black transition-colors" type="submit">Join</button>
+</form>
+</div>
+</div>
+<div class="max-w-7xl mx-auto border-t border-gray-100 dark:border-slate-800 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] uppercase font-bold text-gray-400 tracking-[0.2em]">© 2024 WOODMART. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-4">
+<img alt="Visa" class="h-4 grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOrxy_QImhXEBJobKemQ6s3SqnUdkrN2CJNuEhSbF5moxdT52YAvjYD3601FsCu6c1jlYNOzcDhmk4rSJW8UpBIdofHy2sxXyV2tRQ9PfsMjeME-s-EhDs14OHt7N_J1WLKS3qLHVGejKw3syV7aLuqTK78Qh9LpZclkp2TXzl7RTfxFX9StSI6tHwQ0haZZF6uJKcgHJWmMySOqOe8SvkO9mYRAQVC9i7QBTlwyn0CeVSe3b75GGm7WrJetNQAiTV1qfwREAcJ8NK"/>
+<img alt="Mastercard" class="h-4 grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdKEG_hb8RY1nbM5dS_JV8Tsepd_CjlmHFZfU2OQ5OmPfA3BtZ6GLJlSyklL6If0dXDSxjrXxFx5-JAjYxv9wq8MH5NRIJhML1BhvTxexHta7sacI9JkSEoUMtVXZGgEmdQcTmF3lXZ6YiQRCSwZp-Pl0CynqJgJKGRCbWoJ1hjgpEFgphHduKfeKrXsCmCMGz26TWFOFNgsGFL3Lt5w2y5btr2enDxyKO5EdwIMx3hU03X3Oqw5VlFjo4saOJE_JriS7vdKrEEVCA"/>
+<img alt="Paypal" class="h-4 grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQpJOVO6CeANhyQvpkBD2hH7DBd_Vli4VUyLL-TYQ3o1AO0i8W57q5eRpIjnbIIypNOoUxqpntBCFhVYw1dq7oTTZK9I3qV_b6-7M0NqhSWdQTDhojoXMcugsNy_PcTYpXXoNQ7JexJAGT6AM_C50YR4LYpvktbs8CXTEtvRdOtWRDQbxOi-fOK9XeMN8CARhJchMgGninJfg2uAZkMhbhGaY8wbRlqbBlpwXexItALcA-ekV0334TdS2LBoaE3jyOyGRW8tT13F4k"/>
+</div>
+</div>
+</footer>
+<button class="fixed bottom-6 right-6 z-50 bg-white dark:bg-slate-800 p-3 rounded-full shadow-2xl border border-gray-100 dark:border-slate-700 hover:scale-110 transition-transform" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined dark:hidden">dark_mode</span>
+<span class="material-icons-outlined hidden dark:block">light_mode</span>
+</button>
+
+</body></html>

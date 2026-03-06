@@ -1,14 +1,15 @@
 'use client'
 import type { Product, Variant } from '@/payload-types'
 
-import { RichText } from '@/components/RichText'
 import { AddToCart } from '@/components/Cart/AddToCart'
 import { Price } from '@/components/Price'
-import React, { Suspense } from 'react'
+import { RichText } from '@/components/RichText'
+import { Suspense } from 'react'
 
-import { VariantSelector } from './VariantSelector'
-import { useCurrency } from '@payloadcms/plugin-ecommerce/client/react'
 import { StockIndicator } from '@/components/product/StockIndicator'
+import { useCurrency } from '@payloadcms/plugin-ecommerce/client/react'
+import { Heart, Star } from 'lucide-react'
+import { VariantSelector } from './VariantSelector'
 
 export function ProductDescription({ product }: { product: Product }) {
   const { currency } = useCurrency()
@@ -51,40 +52,87 @@ export function ProductDescription({ product }: { product: Product }) {
     amount = product[priceField]
   }
 
+  // Get category name
+  const category = product.categories?.[0]
+  const categoryName = category && typeof category === 'object' ? category.title : undefined
+
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-        <h1 className="text-2xl font-medium">{product.title}</h1>
-        <div className="uppercase font-mono">
-          {hasVariants ? (
-            <Price highestAmount={highestAmount} lowestAmount={lowestAmount} />
-          ) : (
-            <Price amount={amount} />
-          )}
+    <div className="flex flex-col w-full">
+      {/* Product Title */}
+      <h1 className="text-3xl lg:text-4xl font-bold mb-4 tracking-tight text-foreground font-heading">
+        {product.title}
+      </h1>
+
+      {/* Star Rating */}
+      <div className="flex items-center gap-4 mb-6">
+        <div className="flex text-amber-400">
+          {[...Array(5)].map((_, i) => (
+            <Star key={i} className="w-4 h-4" fill={i < 4 ? 'currentColor' : 'none'} />
+          ))}
         </div>
+        <span className="text-[11px] text-muted-foreground uppercase tracking-[0.15em] font-semibold">
+          (2 customer reviews)
+        </span>
       </div>
-      {product.description ? (
-        <RichText className="" data={product.description} enableGutter={false} />
-      ) : null}
-      <hr />
-      {hasVariants && (
-        <>
-          <Suspense fallback={null}>
+
+      {/* Price */}
+      <div className="text-2xl font-bold text-primary mb-8">
+        {hasVariants ? (
+          <Price highestAmount={highestAmount} lowestAmount={lowestAmount} />
+        ) : (
+          <Price amount={amount} />
+        )}
+      </div>
+
+      {/* Description */}
+      {product.description && (
+        <div className="text-muted-foreground mb-8 leading-relaxed">
+          <RichText data={product.description} enableGutter={false} />
+        </div>
+      )}
+
+      {/* Variants & Actions */}
+      <div className="space-y-6 mb-8">
+        {hasVariants && (
+          <Suspense fallback={<div className="h-20 animate-pulse bg-neutral-100 dark:bg-neutral-800" />}>
             <VariantSelector product={product} />
           </Suspense>
-
-          <hr />
-        </>
-      )}
-      <div className="flex items-center justify-between">
-        <Suspense fallback={null}>
-          <StockIndicator product={product} />
-        </Suspense>
+        )}
       </div>
 
-      <div className="flex items-center justify-between">
-        <Suspense fallback={null}>
-          <AddToCart product={product} />
+      {/* Add to Cart Section */}
+      <div className="flex flex-wrap gap-4 pt-6 border-t border-border/50">
+        <div className="flex-1 min-w-0">
+          <Suspense fallback={<div className="w-full h-12 animate-pulse bg-neutral-200 dark:bg-neutral-800" />}>
+            <AddToCart product={product} />
+          </Suspense>
+        </div>
+        <button className="p-4 border border-border/50 hover:text-red-500 hover:border-red-200 transition-all duration-300">
+          <Heart className="w-5 h-5" />
+        </button>
+      </div>
+
+      {/* SKU / Category / Tags Metadata */}
+      <div className="mt-8 pt-8 border-t border-border/50 space-y-3">
+        {product.slug && (
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+            SKU: <span className="text-foreground">{product.slug.toUpperCase()}</span>
+          </p>
+        )}
+        {categoryName && (
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+            Category:{' '}
+            <span className="text-foreground hover:text-primary transition-colors cursor-pointer">
+              {categoryName}
+            </span>
+          </p>
+        )}
+      </div>
+
+      {/* Availability */}
+      <div className="mt-4">
+        <Suspense fallback={<div className="w-20 h-5 animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded-full" />}>
+          <StockIndicator product={product} />
         </Suspense>
       </div>
     </div>
