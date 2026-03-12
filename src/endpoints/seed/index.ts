@@ -52,7 +52,7 @@ const colorVariantOptions = [
   { label: 'Grey', value: 'grey' },
 ]
 
-const globals: GlobalSlug[] = ['header', 'footer']
+const globals: GlobalSlug[] = ['navigation', 'store-settings']
 
 const baseAddressUSData: Transaction['billingAddress'] = {
   title: 'Dr.',
@@ -99,7 +99,7 @@ export const seed = async ({
     globals.map((global) =>
       payload.updateGlobal({
         slug: global,
-        data: { navItems: [] },
+        data: (global === 'navigation' ? { headerMenu: [], footerMenu: [] } : { storeName: 'Lumina Fashion' }) as any,
         depth: 0,
         context: { disableRevalidate: true },
       }),
@@ -337,22 +337,23 @@ export const seed = async ({
 
   await Promise.all([
     payload.updateGlobal({
-      slug: 'header',
+      slug: 'navigation',
       data: {
-        navItems: [
-          { link: { type: 'custom', label: 'Home', url: '/' } },
-          { link: { type: 'custom', label: 'Shop', url: '/shop' } },
-          { link: { type: 'custom', label: 'Account', url: '/account' } },
+        headerMenu: [
+          { label: 'Home', link: '/' },
+          { label: 'Shop', link: '/shop' },
+          { label: 'Account', link: '/account' },
         ],
+        footerMenu: [
+          { label: 'Admin', link: '/admin' },
+          { label: 'Find my order', link: '/find-order' },
+        ]
       },
     }),
     payload.updateGlobal({
-      slug: 'footer',
+      slug: 'store-settings',
       data: {
-        navItems: [
-          { link: { type: 'custom', label: 'Admin', url: '/admin' } },
-          { link: { type: 'custom', label: 'Find my order', url: '/find-order' } },
-        ],
+        storeName: 'Lumina Fashion',
       },
     }),
   ])

@@ -5,7 +5,7 @@ import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
 import { Suspense, useEffect, useState } from 'react'
 
-import type { Header } from 'src/payload-types'
+import type { Navigation, StoreSetting } from '@/payload-types'
 import { MobileMenu } from './MobileMenu'
 
 import { LogoIcon } from '@/components/icons/logo'
@@ -14,11 +14,12 @@ import { SearchIcon, UserIcon } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 
 type Props = {
-  header: Header
+  navigation: Navigation
+  settings: StoreSetting
 }
 
-export function HeaderClient({ header }: Props) {
-  const menu = header.navItems || []
+export function HeaderClient({ navigation, settings }: Props) {
+  const menu = navigation.headerMenu || []
   const pathname = usePathname()
   const isHome = pathname === '/'
 
@@ -53,7 +54,7 @@ export function HeaderClient({ header }: Props) {
         <div className="flex items-center gap-3">
           <div className="block md:hidden">
             <Suspense fallback={null}>
-              <MobileMenu menu={menu} isTransparent={isTransparent} />
+              <MobileMenu menu={menu} isTransparent={isTransparent} storeName={settings.storeName} />
             </Suspense>
           </div>
           <Link
@@ -72,7 +73,7 @@ export function HeaderClient({ header }: Props) {
                 isTransparent ? 'text-white' : 'text-foreground',
               )}
             >
-              LUMINA
+              {settings.storeName || 'LUMINA'}
             </span>
           </Link>
         </div>
@@ -82,23 +83,23 @@ export function HeaderClient({ header }: Props) {
           <ul className="hidden md:flex items-center gap-1">
             {menu.map((item) => (
               <li key={item.id}>
-                <CMSLink
-                  {...item.link}
-                  size={'clear'}
+                <Link
+                  href={item.link}
                   className={cn(
                     'relative px-4 py-2 text-sm font-medium tracking-wide uppercase transition-all duration-300 rounded-full',
                     isTransparent
                       ? 'text-white/90 hover:text-white hover:bg-white/10'
                       : 'text-foreground/70 hover:text-foreground hover:bg-accent',
-                    item.link.url &&
-                    item.link.url !== '/' &&
-                    pathname.includes(item.link.url) &&
+                    item.link &&
+                    item.link !== '/' &&
+                    pathname.includes(item.link) &&
                     (isTransparent
                       ? 'text-white bg-white/15'
                       : 'text-foreground bg-accent'),
                   )}
-                  appearance="nav"
-                />
+                >
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>

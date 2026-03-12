@@ -77,6 +77,7 @@ export const plugins: Plugin[] = [
     },
   }),
   ecommercePlugin({
+    inventory: false,
     access: {
       adminOnlyFieldAccess,
       adminOrPublishedStatus,

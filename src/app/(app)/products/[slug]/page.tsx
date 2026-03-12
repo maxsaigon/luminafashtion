@@ -73,12 +73,7 @@ export default async function ProductPage({ params }: Args) {
       })) || []
 
   const metaImage = typeof product.meta?.image === 'object' ? product.meta?.image : undefined
-  const hasStock = product.enableVariants
-    ? product?.variants?.docs?.some((variant) => {
-      if (typeof variant !== 'object') return false
-      return variant.inventory && variant?.inventory > 0
-    })
-    : product.inventory! > 0
+  const hasStock = true // POD products are always in stock
 
   let price = product.priceInUSD
 
@@ -216,15 +211,35 @@ const queryProductBySlug = async ({ slug }: { slug: string }) => {
         ...(draft ? [] : [{ _status: { equals: 'published' } }]),
       ],
     },
-    populate: {
-      variants: {
-        title: true,
-        priceInUSD: true,
-        inventory: true,
-        options: true,
-      },
-    },
   })
 
-  return result.docs?.[0] || null
+  const product = result.docs?.[0] || null
+
+  if (product && product.enableVariants) {
+    // Explicitly fetch all variants since join fields are limited to 10 populated docs by default
+    const allVariants = await payload.find({
+      collection: 'variants',
+      where: {
+        product: { equals: product.id },
+        ...(draft ? [] : [{ _status: { equals: 'published' } }]),
+      },
+      limit: 100,
+      depth: 1, // depth 1 ensures variant options are populated
+    })
+    
+    product.variants = {
+      docs: allVariants.docs as any,
+      hasNextPage: false,
+      hasPrevPage: false,
+      limit: 100,
+      nextPage: null,
+      page: 1,
+      pagingCounter: 1,
+      prevPage: null,
+      totalDocs: allVariants.docs.length,
+      totalPages: 1,
+    }
+  }
+
+  return product
 }

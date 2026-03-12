@@ -11,46 +11,52 @@ import { useCurrency } from '@payloadcms/plugin-ecommerce/client/react'
 import { Heart, Star } from 'lucide-react'
 import { VariantSelector } from './VariantSelector'
 
-export function ProductDescription({ product }: { product: Product }) {
+import { useSearchParams } from 'next/navigation'
+
+export function ProductPrice({ product }: { product: Product }) {
+  const searchParams = useSearchParams()
   const { currency } = useCurrency()
-  let amount = 0,
-    lowestAmount = 0,
-    highestAmount = 0
-  const priceField = `priceIn${currency.code}` as keyof Product
   const hasVariants = product.enableVariants && Boolean(product.variants?.docs?.length)
+  const variantId = searchParams.get('variant')
+  const priceField = 'priceIn' + currency.code
+
+  if (hasVariants && variantId) {
+    const selectedVariant = product.variants?.docs?.find((v) => typeof v === 'object' && String(v.id) === variantId) as Variant | undefined
+    if (selectedVariant && typeof selectedVariant[priceField as keyof Variant] === 'number') {
+      return <Price amount={selectedVariant[priceField as keyof Variant] as number} />
+    }
+  }
+
+  let amount = 0
+  let lowestAmount = 0
+  let highestAmount = 0
 
   if (hasVariants) {
-    const priceField = `priceIn${currency.code}` as keyof Variant
     const variantsOrderedByPrice = product.variants?.docs
-      ?.filter((variant) => variant && typeof variant === 'object')
-      .sort((a, b) => {
-        if (
-          typeof a === 'object' &&
-          typeof b === 'object' &&
-          priceField in a &&
-          priceField in b &&
-          typeof a[priceField] === 'number' &&
-          typeof b[priceField] === 'number'
-        ) {
-          return a[priceField] - b[priceField]
-        }
+      ?.filter((variant) => typeof variant === 'object' && typeof variant[priceField as keyof Variant] === 'number')
+      .map((variant) => (typeof variant === 'object' ? variant[priceField as keyof Variant] : 0))
+      .sort((a, b) => (a as number) - (b as number))
 
-        return 0
-      }) as Variant[]
+    if (variantsOrderedByPrice && variantsOrderedByPrice.length > 0) {
+      const lowestVariant = variantsOrderedByPrice[0] as number
+      const highestVariant = variantsOrderedByPrice[variantsOrderedByPrice.length - 1] as number
 
-    const lowestVariant = variantsOrderedByPrice[0][priceField]
-    const highestVariant = variantsOrderedByPrice[variantsOrderedByPrice.length - 1][priceField]
-    if (
-      variantsOrderedByPrice &&
-      typeof lowestVariant === 'number' &&
-      typeof highestVariant === 'number'
-    ) {
-      lowestAmount = lowestVariant
-      highestAmount = highestVariant
+      if (lowestVariant && highestVariant) {
+        lowestAmount = lowestVariant
+        highestAmount = highestVariant
+      }
     }
+    return <Price highestAmount={highestAmount} lowestAmount={lowestAmount} />
   } else if (product[priceField] && typeof product[priceField] === 'number') {
     amount = product[priceField]
+    return <Price amount={amount} />
   }
+
+  return null
+}
+
+export function ProductDescription({ product }: { product: Product }) {
+  const hasVariants = product.enableVariants && Boolean(product.variants?.docs?.length)
 
   // Get category name
   const category = product.categories?.[0]
@@ -77,11 +83,9 @@ export function ProductDescription({ product }: { product: Product }) {
 
       {/* Price */}
       <div className="text-2xl font-bold text-primary mb-8">
-        {hasVariants ? (
-          <Price highestAmount={highestAmount} lowestAmount={lowestAmount} />
-        ) : (
-          <Price amount={amount} />
-        )}
+        <Suspense fallback={<div className="h-8 w-32 animate-pulse bg-neutral-200 dark:bg-neutral-800" />}>
+          <ProductPrice product={product} />
+        </Suspense>
       </div>
 
       {/* Description */}

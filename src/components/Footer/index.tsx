@@ -1,4 +1,4 @@
-import type { Footer } from '@/payload-types'
+import type { Navigation, StoreSetting } from '@/payload-types'
 
 import { LogoIcon } from '@/components/icons/logo'
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
@@ -10,11 +10,12 @@ import { FooterMenu } from './menu'
 const { COMPANY_NAME, SITE_NAME } = process.env
 
 export async function Footer() {
-  const footer: Footer = await getCachedGlobal('footer', 1)()
-  const menu = footer.navItems || []
+  const navigation: Navigation = await getCachedGlobal('navigation', 1)()
+  const settings: StoreSetting = await getCachedGlobal('store-settings', 1)()
+  const menu = navigation.footerMenu || []
   const currentYear = new Date().getFullYear()
   const copyrightDate = 2023 + (currentYear > 2023 ? `-${currentYear}` : '')
-  const copyrightName = COMPANY_NAME || SITE_NAME || 'Lumina Fashion'
+  const copyrightName = COMPANY_NAME || SITE_NAME || settings.storeName || 'Lumina Fashion'
 
   return (
     <footer className="w-full mt-auto">
@@ -76,7 +77,7 @@ export async function Footer() {
               <Link className="flex items-center gap-2.5 mb-4 group" href="/">
                 <LogoIcon className="w-12 h-12 md:w-14 md:h-14 transition-transform duration-300 group-hover:scale-105" useBottomLogo={true} />
                 <span className="text-xl font-bold tracking-tight font-[family-name:var(--font-heading)]">
-                  LUMINA
+                  {settings.storeName || 'LUMINA'}
                 </span>
               </Link>
               <p className="text-muted-foreground text-sm leading-relaxed max-w-sm mb-6">

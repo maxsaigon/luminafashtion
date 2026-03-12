@@ -1,8 +1,6 @@
 'use client'
 
-import type { Header } from '@/payload-types'
-
-import { CMSLink } from '@/components/Link'
+import type { Navigation } from '@/payload-types'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -20,11 +18,12 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 interface Props {
-  menu: Header['navItems']
+  menu: Navigation['headerMenu']
   isTransparent?: boolean
+  storeName?: string | null
 }
 
-export function MobileMenu({ menu, isTransparent = false }: Props) {
+export function MobileMenu({ menu, isTransparent = false, storeName }: Props) {
   const { user } = useAuth()
 
   const pathname = usePathname()
@@ -62,7 +61,9 @@ export function MobileMenu({ menu, isTransparent = false }: Props) {
 
       <SheetContent side="left" className="px-4 w-[300px]">
         <SheetHeader className="px-0 pt-4 pb-0">
-          <SheetTitle className="text-xl font-bold tracking-tight font-[family-name:var(--font-heading)]">LUMINA</SheetTitle>
+          <SheetTitle className="text-xl font-bold tracking-tight font-[family-name:var(--font-heading)]">
+            {storeName || 'LUMINA'}
+          </SheetTitle>
           <SheetDescription className="text-sm text-muted-foreground">
             Trending fashion, curated for you
           </SheetDescription>
@@ -73,11 +74,12 @@ export function MobileMenu({ menu, isTransparent = false }: Props) {
             <ul className="flex w-full flex-col gap-1">
               {menu.map((item) => (
                 <li key={item.id}>
-                  <CMSLink
-                    {...item.link}
-                    appearance="link"
+                  <Link
+                    href={item.link}
                     className="block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-accent transition-colors duration-200"
-                  />
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>

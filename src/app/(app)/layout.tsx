@@ -10,6 +10,9 @@ import { ensureStartsWith } from '@/utilities/ensureStartsWith'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import { Inter, Outfit } from 'next/font/google'
+import { getPayload } from 'payload'
+import configPromise from '@payload-config'
+import { ThemeColorListener } from '@/providers/Theme/ThemeColorListener'
 import './globals.css'
 
 const outfit = Outfit({
@@ -53,6 +56,9 @@ export const metadata = {
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
+  const payload = await getPayload({ config: configPromise })
+  const themeSettings = await payload.findGlobal({ slug: 'theme-settings' })
+
   return (
     <html
       className={[GeistSans.variable, GeistMono.variable, outfit.variable, inter.variable].filter(Boolean).join(' ')}
@@ -65,6 +71,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body>
+        <ThemeColorListener settings={themeSettings} />
         <Providers>
           <AdminBar />
           <LivePreviewListener />

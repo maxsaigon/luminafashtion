@@ -1,9 +1,9 @@
-import type { Footer } from '@/payload-types'
+import type { Navigation } from '@/payload-types'
 
-import { CMSLink } from '@/components/Link'
+import Link from 'next/link'
 
 interface Props {
-  menu: Footer['navItems']
+  menu: Navigation['footerMenu']
 }
 
 export function FooterMenu({ menu }: Props) {
@@ -15,11 +15,12 @@ export function FooterMenu({ menu }: Props) {
         {menu.map((item) => {
           return (
             <li key={item.id}>
-              <CMSLink
-                appearance="link"
-                {...item.link}
+              <Link
+                href={item.link}
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 no-underline"
-              />
+              >
+                {item.label}
+              </Link>
             </li>
           )
         })}
